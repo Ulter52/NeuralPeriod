@@ -22,6 +22,8 @@ class AggregateMetrics:
     mse: MetricSummary
     mae: MetricSummary
     rmse: MetricSummary
+    nmse: MetricSummary
+    r2: MetricSummary
 
 
 @dataclass(frozen=True)
@@ -37,10 +39,13 @@ class AggregateBenchmarkResult:
 
     def to_dict(self) -> dict:
         """Convert the aggregate result into a serializable dictionary."""
+
         return asdict(self)
 
 
-def _summarize(values: list[float]) -> MetricSummary:
+def _summarize(
+    values: list[float],
+) -> MetricSummary:
     """Calculate mean and standard deviation."""
 
     array = np.asarray(
@@ -91,6 +96,14 @@ def aggregate_results(
             result.training_metrics.rmse
             for result in results
         ]),
+        nmse=_summarize([
+            result.training_metrics.nmse
+            for result in results
+        ]),
+        r2=_summarize([
+            result.training_metrics.r2
+            for result in results
+        ]),
     )
 
     extrapolation = AggregateMetrics(
@@ -104,6 +117,14 @@ def aggregate_results(
         ]),
         rmse=_summarize([
             result.extrapolation_metrics.rmse
+            for result in results
+        ]),
+        nmse=_summarize([
+            result.extrapolation_metrics.nmse
+            for result in results
+        ]),
+        r2=_summarize([
+            result.extrapolation_metrics.r2
             for result in results
         ]),
     )
