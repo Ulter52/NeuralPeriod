@@ -14,12 +14,16 @@ def test_benchmark_result_stores_metadata() -> None:
         mse=0.1,
         mae=0.2,
         rmse=0.3,
+        nmse=0.4,
+        r2=0.5,
     )
 
     extrapolation_metrics = EvaluationMetrics(
         mse=1.0,
         mae=1.1,
         rmse=1.2,
+        nmse=1.3,
+        r2=-0.3,
     )
 
     result = BenchmarkResult(
@@ -36,7 +40,12 @@ def test_benchmark_result_stores_metadata() -> None:
     assert result.config.seed == 42
 
     assert result.training_metrics.mse == 0.1
+    assert result.training_metrics.nmse == 0.4
+    assert result.training_metrics.r2 == 0.5
+
     assert result.extrapolation_metrics.mse == 1.0
+    assert result.extrapolation_metrics.nmse == 1.3
+    assert result.extrapolation_metrics.r2 == -0.3
 
 
 def test_benchmark_result_to_dict() -> None:
@@ -50,11 +59,15 @@ def test_benchmark_result_to_dict() -> None:
             mse=0.1,
             mae=0.2,
             rmse=0.3,
+            nmse=0.4,
+            r2=0.5,
         ),
         extrapolation_metrics=EvaluationMetrics(
             mse=1.0,
             mae=1.1,
             rmse=1.2,
+            nmse=1.3,
+            r2=-0.3,
         ),
     )
 
@@ -66,4 +79,9 @@ def test_benchmark_result_to_dict() -> None:
     assert data["config"]["seed"] == 42
 
     assert data["training_metrics"]["mse"] == 0.1
+    assert data["training_metrics"]["nmse"] == 0.4
+    assert data["training_metrics"]["r2"] == 0.5
+
     assert data["extrapolation_metrics"]["mse"] == 1.0
+    assert data["extrapolation_metrics"]["nmse"] == 1.3
+    assert data["extrapolation_metrics"]["r2"] == -0.3

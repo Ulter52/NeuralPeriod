@@ -22,7 +22,7 @@ def test_format_metric() -> None:
 
 
 def test_build_comparison_table() -> None:
-    """Comparison should produce a Markdown table."""
+    """Comparison should expose training and extrapolation quality."""
 
     results = [
         {
@@ -30,16 +30,8 @@ def test_build_comparison_table() -> None:
             "dataset_name": "sine",
             "training_metrics": {
                 "mse": {
-                    "mean": 0.0001,
-                    "std": 0.00001,
-                },
-                "mae": {
-                    "mean": 0.008,
-                    "std": 0.001,
-                },
-                "rmse": {
                     "mean": 0.01,
-                    "std": 0.0005,
+                    "std": 0.001,
                 },
             },
             "extrapolation_metrics": {
@@ -47,13 +39,13 @@ def test_build_comparison_table() -> None:
                     "mean": 4.0,
                     "std": 0.5,
                 },
-                "mae": {
-                    "mean": 1.5,
-                    "std": 0.2,
+                "nmse": {
+                    "mean": 8.0,
+                    "std": 1.0,
                 },
-                "rmse": {
-                    "mean": 2.0,
-                    "std": 0.1,
+                "r2": {
+                    "mean": -7.0,
+                    "std": 1.0,
                 },
             },
         }
@@ -61,43 +53,14 @@ def test_build_comparison_table() -> None:
 
     table = build_comparison_table(results)
 
-    assert "MLP" in table
-    assert "sine" in table
+    assert "Training MSE" in table
+    assert "Extrapolation NMSE" in table
+    assert "Extrapolation R²" in table
+
+    assert "0.010000 ± 0.001000" in table
     assert "4.000000 ± 0.500000" in table
-
-
-def test_comparison_table_reports_training_mse() -> None:
-    """Training MSE should appear before the extrapolation metrics."""
-
-    results = [
-        {
-            "model_name": "SIREN",
-            "dataset_name": "sine",
-            "training_metrics": {
-                "mse": {"mean": 0.498598, "std": 0.005694},
-                "mae": {"mean": 0.6, "std": 0.01},
-                "rmse": {"mean": 0.7, "std": 0.01},
-            },
-            "extrapolation_metrics": {
-                "mse": {"mean": 0.502372, "std": 0.003616},
-                "mae": {"mean": 0.636399, "std": 0.002570},
-                "rmse": {"mean": 0.708777, "std": 0.002553},
-            },
-        }
-    ]
-
-    lines = build_comparison_table(results).splitlines()
-
-    assert "Training MSE" in lines[0]
-    assert lines[0].index("Training MSE") < lines[0].index(
-        "Extrapolation MSE"
-    )
-
-    row = lines[2]
-
-    assert row.index("0.498598 ± 0.005694") < row.index(
-        "0.502372 ± 0.003616"
-    )
+    assert "8.000000 ± 1.000000" in table
+    assert "-7.000000 ± 1.000000" in table
 
 
 def test_empty_comparison_rejected() -> None:

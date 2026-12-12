@@ -1,10 +1,20 @@
 """Model registry for NeuralPeriod benchmarks."""
 
+from dataclasses import dataclass
+
 from neuralperiod.benchmark.runner import ModelFactory
 from neuralperiod.models.constant import ConstantPredictor
 from neuralperiod.models.mlp import MLP
 from neuralperiod.models.siren import SIREN
 from neuralperiod.models.snake import Snake
+
+
+@dataclass(frozen=True)
+class ModelSpec:
+    """Definition and training settings for a benchmark model."""
+
+    factory: ModelFactory
+    learning_rate: float
 
 
 def make_mlp() -> MLP:
@@ -51,18 +61,30 @@ def make_constant() -> ConstantPredictor:
     )
 
 
-MODELS: dict[str, ModelFactory] = {
-    "mlp": make_mlp,
-    "siren": make_siren,
-    "snake": make_snake_mlp,
-    "constant": make_constant,
+MODELS: dict[str, ModelSpec] = {
+    "mlp": ModelSpec(
+        factory=make_mlp,
+        learning_rate=1e-3,
+    ),
+    "siren": ModelSpec(
+        factory=make_siren,
+        learning_rate=1e-4,
+    ),
+    "snake": ModelSpec(
+        factory=make_snake_mlp,
+        learning_rate=1e-3,
+    ),
+    "constant": ModelSpec(
+        factory=make_constant,
+        learning_rate=1e-3,
+    ),
 }
 
 
-def get_model_factory(
+def get_model_spec(
     name: str,
-) -> ModelFactory:
-    """Return the model factory registered under a model name."""
+) -> ModelSpec:
+    """Return the benchmark specification for a model."""
 
     try:
         return MODELS[name]
@@ -73,6 +95,14 @@ def get_model_factory(
             f"Unknown model '{name}'. "
             f"Available models: {available}"
         ) from error
+
+
+def get_model_factory(
+    name: str,
+) -> ModelFactory:
+    """Return the factory registered for a model."""
+
+    return get_model_spec(name).factory
 
 
 def list_models() -> tuple[str, ...]:

@@ -4,6 +4,7 @@ import pytest
 
 from neuralperiod.benchmark.models import (
     get_model_factory,
+    get_model_spec,
     list_models,
 )
 from neuralperiod.models.constant import ConstantPredictor
@@ -78,6 +79,16 @@ def test_factories_create_new_models() -> None:
     assert first is not second
 
 
+def test_model_specific_learning_rates() -> None:
+    """Models should expose their benchmark learning rates."""
+
+    mlp = get_model_spec("mlp")
+    siren = get_model_spec("siren")
+
+    assert mlp.learning_rate == pytest.approx(1e-3)
+    assert siren.learning_rate == pytest.approx(1e-4)
+
+
 def test_unknown_model_rejected() -> None:
     """Unknown model names should raise a clear error."""
 
@@ -85,4 +96,4 @@ def test_unknown_model_rejected() -> None:
         ValueError,
         match="Unknown model",
     ):
-        get_model_factory("does_not_exist")
+        get_model_spec("does_not_exist")

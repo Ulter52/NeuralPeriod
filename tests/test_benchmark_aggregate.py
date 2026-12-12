@@ -25,11 +25,15 @@ def make_result(
             mse=0.1,
             mae=0.2,
             rmse=0.3,
+            nmse=0.4,
+            r2=0.5,
         ),
         extrapolation_metrics=EvaluationMetrics(
             mse=extrapolation_mse,
             mae=1.0,
             rmse=1.0,
+            nmse=1.0,
+            r2=0.0,
         ),
     )
 
