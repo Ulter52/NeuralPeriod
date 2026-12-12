@@ -1,0 +1,24 @@
+{
+  "model_name": "snake",
+  "dataset_name": "multi_frequency",
+  "config": {
+    "train_start": 0.0,
+    "train_end": 12.566370614359172,
+    "test_end": 37.69911184307752,
+    "train_points": 256,
+    "test_points": 512,
+    "epochs": 3000,
+    "learning_rate": 0.001,
+    "seed": 2
+  },
+  "training_metrics": {
+    "mse": 1.9226925360271707e-05,
+    "mae": 0.0032437818590551615,
+    "rmse": 0.004384851805964679
+  },
+  "extrapolation_metrics": {
+    "mse": 0.8345387578010559,
+    "mae": 0.7372196316719055,
+    "rmse": 0.9135309287599713
+  }
+}

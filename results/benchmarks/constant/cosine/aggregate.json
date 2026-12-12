@@ -1,0 +1,39 @@
+{
+  "model_name": "constant",
+  "dataset_name": "cosine",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "training_metrics": {
+    "mse": {
+      "mean": 0.5019378662109375,
+      "std": 0.0
+    },
+    "mae": {
+      "mean": 0.638043224811554,
+      "std": 0.0
+    },
+    "rmse": {
+      "mean": 0.7084757343839925,
+      "std": 0.0
+    }
+  },
+  "extrapolation_metrics": {
+    "mse": {
+      "mean": 0.5009765625,
+      "std": 0.0
+    },
+    "mae": {
+      "mean": 0.6373305320739746,
+      "std": 0.0
+    },
+    "rmse": {
+      "mean": 0.7077969783066328,
+      "std": 0.0
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "model_name": "snake",
+  "dataset_name": "sine",
+  "config": {
+    "train_start": 0.0,
+    "train_end": 12.566370614359172,
+    "test_end": 37.69911184307752,
+    "train_points": 256,
+    "test_points": 512,
+    "epochs": 3000,
+    "learning_rate": 0.001,
+    "seed": 1
+  },
+  "training_metrics": {
+    "mse": 2.141255663445918e-06,
+    "mae": 0.001155815669335425,
+    "rmse": 0.001463302997825781
+  },
+  "extrapolation_metrics": {
+    "mse": 0.5634663105010986,
+    "mae": 0.6190347671508789,
+    "rmse": 0.75064393056968
+  }
+}

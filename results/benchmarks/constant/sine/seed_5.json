@@ -1,0 +1,24 @@
+{
+  "model_name": "constant",
+  "dataset_name": "sine",
+  "config": {
+    "train_start": 0.0,
+    "train_end": 12.566370614359172,
+    "test_end": 37.69911184307752,
+    "train_points": 256,
+    "test_points": 512,
+    "epochs": 3000,
+    "learning_rate": 0.001,
+    "seed": 5
+  },
+  "training_metrics": {
+    "mse": 0.498046875,
+    "mae": 0.6341249346733093,
+    "rmse": 0.7057243619147634
+  },
+  "extrapolation_metrics": {
+    "mse": 0.4990234375,
+    "mae": 0.6353743672370911,
+    "rmse": 0.7064159097160821
+  }
+}

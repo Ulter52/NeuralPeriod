@@ -1,0 +1,24 @@
+{
+  "model_name": "snake",
+  "dataset_name": "cosine",
+  "config": {
+    "train_start": 0.0,
+    "train_end": 12.566370614359172,
+    "test_end": 37.69911184307752,
+    "train_points": 256,
+    "test_points": 512,
+    "epochs": 3000,
+    "learning_rate": 0.001,
+    "seed": 4
+  },
+  "training_metrics": {
+    "mse": 5.729163490286737e-07,
+    "mae": 0.0006157964235171676,
+    "rmse": 0.0007569123786995914
+  },
+  "extrapolation_metrics": {
+    "mse": 0.5234009027481079,
+    "mae": 0.6062901616096497,
+    "rmse": 0.7234645138139866
+  }
+}
