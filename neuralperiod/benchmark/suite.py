@@ -1,12 +1,12 @@
 """Benchmark suite execution for NeuralPeriod."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from neuralperiod.benchmark.aggregate import AggregateBenchmarkResult
 from neuralperiod.benchmark.config import BenchmarkConfig
 from neuralperiod.benchmark.datasets import get_dataset_function
-from neuralperiod.benchmark.models import get_model_factory
+from neuralperiod.benchmark.models import get_model_spec
 from neuralperiod.benchmark.multiseed import MultiSeedBenchmarkRunner
 from neuralperiod.benchmark.storage import (
     save_aggregate_result,
@@ -63,13 +63,20 @@ class BenchmarkSuite:
         suite_results: list[SuiteResult] = []
 
         for model_name in model_names:
-            model_factory = get_model_factory(model_name)
+            model_spec = get_model_spec(model_name)
+
+            model_factory = model_spec.factory
+
+            model_config = replace(
+                self.config,
+                learning_rate=model_spec.learning_rate,
+            )
 
             for dataset_name in dataset_names:
                 function = get_dataset_function(dataset_name)
 
                 runner = MultiSeedBenchmarkRunner(
-                    config=self.config,
+                    config=model_config,
                     seeds=self.seeds,
                     device=self.device,
                 )

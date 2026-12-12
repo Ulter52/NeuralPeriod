@@ -22,24 +22,30 @@ def test_format_metric() -> None:
 
 
 def test_build_comparison_table() -> None:
-    """Comparison should produce a Markdown table."""
+    """Comparison should expose training and extrapolation quality."""
 
     results = [
         {
             "model_name": "MLP",
             "dataset_name": "sine",
+            "training_metrics": {
+                "mse": {
+                    "mean": 0.01,
+                    "std": 0.001,
+                },
+            },
             "extrapolation_metrics": {
                 "mse": {
                     "mean": 4.0,
                     "std": 0.5,
                 },
-                "mae": {
-                    "mean": 1.5,
-                    "std": 0.2,
+                "nmse": {
+                    "mean": 8.0,
+                    "std": 1.0,
                 },
-                "rmse": {
-                    "mean": 2.0,
-                    "std": 0.1,
+                "r2": {
+                    "mean": -7.0,
+                    "std": 1.0,
                 },
             },
         }
@@ -47,9 +53,14 @@ def test_build_comparison_table() -> None:
 
     table = build_comparison_table(results)
 
-    assert "MLP" in table
-    assert "sine" in table
+    assert "Training MSE" in table
+    assert "Extrapolation NMSE" in table
+    assert "Extrapolation R²" in table
+
+    assert "0.010000 ± 0.001000" in table
     assert "4.000000 ± 0.500000" in table
+    assert "8.000000 ± 1.000000" in table
+    assert "-7.000000 ± 1.000000" in table
 
 
 def test_empty_comparison_rejected() -> None:
