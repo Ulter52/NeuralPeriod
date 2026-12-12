@@ -28,6 +28,20 @@ def test_build_comparison_table() -> None:
         {
             "model_name": "MLP",
             "dataset_name": "sine",
+            "training_metrics": {
+                "mse": {
+                    "mean": 0.0001,
+                    "std": 0.00001,
+                },
+                "mae": {
+                    "mean": 0.008,
+                    "std": 0.001,
+                },
+                "rmse": {
+                    "mean": 0.01,
+                    "std": 0.0005,
+                },
+            },
             "extrapolation_metrics": {
                 "mse": {
                     "mean": 4.0,
@@ -50,6 +64,40 @@ def test_build_comparison_table() -> None:
     assert "MLP" in table
     assert "sine" in table
     assert "4.000000 ± 0.500000" in table
+
+
+def test_comparison_table_reports_training_mse() -> None:
+    """Training MSE should appear before the extrapolation metrics."""
+
+    results = [
+        {
+            "model_name": "SIREN",
+            "dataset_name": "sine",
+            "training_metrics": {
+                "mse": {"mean": 0.498598, "std": 0.005694},
+                "mae": {"mean": 0.6, "std": 0.01},
+                "rmse": {"mean": 0.7, "std": 0.01},
+            },
+            "extrapolation_metrics": {
+                "mse": {"mean": 0.502372, "std": 0.003616},
+                "mae": {"mean": 0.636399, "std": 0.002570},
+                "rmse": {"mean": 0.708777, "std": 0.002553},
+            },
+        }
+    ]
+
+    lines = build_comparison_table(results).splitlines()
+
+    assert "Training MSE" in lines[0]
+    assert lines[0].index("Training MSE") < lines[0].index(
+        "Extrapolation MSE"
+    )
+
+    row = lines[2]
+
+    assert row.index("0.498598 ± 0.005694") < row.index(
+        "0.502372 ± 0.003616"
+    )
 
 
 def test_empty_comparison_rejected() -> None:

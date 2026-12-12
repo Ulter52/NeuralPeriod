@@ -6,8 +6,10 @@ from neuralperiod.benchmark.models import (
     get_model_factory,
     list_models,
 )
+from neuralperiod.models.constant import ConstantPredictor
 from neuralperiod.models.mlp import MLP
 from neuralperiod.models.siren import SIREN
+from neuralperiod.models.snake import Snake
 
 
 def test_registered_models() -> None:
@@ -17,6 +19,8 @@ def test_registered_models() -> None:
 
     assert "mlp" in models
     assert "siren" in models
+    assert "snake" in models
+    assert "constant" in models
 
 
 def test_mlp_factory() -> None:
@@ -37,6 +41,30 @@ def test_siren_factory() -> None:
     model = factory()
 
     assert isinstance(model, SIREN)
+
+
+def test_snake_factory() -> None:
+    """Snake registry entry should create an MLP with Snake activations."""
+
+    factory = get_model_factory("snake")
+
+    model = factory()
+
+    assert isinstance(model, MLP)
+    assert any(
+        isinstance(module, Snake)
+        for module in model.modules()
+    )
+
+
+def test_constant_factory() -> None:
+    """Constant registry entry should create a ConstantPredictor."""
+
+    factory = get_model_factory("constant")
+
+    model = factory()
+
+    assert isinstance(model, ConstantPredictor)
 
 
 def test_factories_create_new_models() -> None:

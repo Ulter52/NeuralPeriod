@@ -42,18 +42,20 @@ def build_comparison_table(
         )
 
     lines = [
-        "| Model | Dataset | Extrapolation MSE | "
+        "| Model | Dataset | Training MSE | Extrapolation MSE | "
         "Extrapolation MAE | Extrapolation RMSE |",
-        "| --- | --- | ---: | ---: | ---: |",
+        "| --- | --- | ---: | ---: | ---: | ---: |",
     ]
 
     for result in results:
+        training = result["training_metrics"]
         metrics = result["extrapolation_metrics"]
 
         lines.append(
             "| "
             f"{result['model_name']} | "
             f"{result['dataset_name']} | "
+            f"{format_metric(training['mse'])} | "
             f"{format_metric(metrics['mse'])} | "
             f"{format_metric(metrics['mae'])} | "
             f"{format_metric(metrics['rmse'])} |"

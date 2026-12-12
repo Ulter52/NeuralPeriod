@@ -1,8 +1,10 @@
 """Model registry for NeuralPeriod benchmarks."""
 
 from neuralperiod.benchmark.runner import ModelFactory
+from neuralperiod.models.constant import ConstantPredictor
 from neuralperiod.models.mlp import MLP
 from neuralperiod.models.siren import SIREN
+from neuralperiod.models.snake import Snake
 
 
 def make_mlp() -> MLP:
@@ -29,9 +31,31 @@ def make_siren() -> SIREN:
     )
 
 
+def make_snake_mlp() -> MLP:
+    """Create the MLP baseline with Snake activations instead of Tanh."""
+
+    return MLP(
+        input_dim=1,
+        hidden_dim=128,
+        hidden_layers=3,
+        output_dim=1,
+        activation=Snake,
+    )
+
+
+def make_constant() -> ConstantPredictor:
+    """Create the constant-prediction reference baseline."""
+
+    return ConstantPredictor(
+        output_dim=1,
+    )
+
+
 MODELS: dict[str, ModelFactory] = {
     "mlp": make_mlp,
     "siren": make_siren,
+    "snake": make_snake_mlp,
+    "constant": make_constant,
 }
 
 
