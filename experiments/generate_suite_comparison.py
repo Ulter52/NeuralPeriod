@@ -6,8 +6,10 @@ from neuralperiod.benchmark.storage import load_benchmark_result
 
 
 MODELS = (
+    "constant",
     "mlp",
     "siren",
+    "snake",
 )
 
 DATASETS = (
@@ -39,6 +41,10 @@ def main() -> None:
 
             result = load_benchmark_result(path)
 
+            training_mse = result[
+                "training_metrics"
+            ]["mse"]
+
             mse = result[
                 "extrapolation_metrics"
             ]["mse"]
@@ -55,15 +61,16 @@ def main() -> None:
                 "| "
                 f"{model_name.upper()} | "
                 f"{dataset_name} | "
+                f"{format_metric(training_mse)} | "
                 f"{format_metric(mse)} | "
                 f"{format_metric(mae)} | "
                 f"{format_metric(rmse)} |"
             )
 
     table = "\n".join([
-        "| Model | Dataset | Extrapolation MSE | "
+        "| Model | Dataset | Training MSE | Extrapolation MSE | "
         "Extrapolation MAE | Extrapolation RMSE |",
-        "| --- | --- | ---: | ---: | ---: |",
+        "| --- | --- | ---: | ---: | ---: | ---: |",
         *rows,
     ])
 
@@ -71,6 +78,13 @@ def main() -> None:
         "# NeuralPeriod Benchmark Suite\n\n"
         "Results are reported as mean ± standard deviation "
         "across five random seeds.\n\n"
+        "Training MSE is measured at the end of training on the "
+        "training interval. A model with high training MSE did not "
+        "fit the data it was trained on, so its extrapolation error "
+        "says little about periodic extrapolation.\n\n"
+        "CONSTANT predicts one learned value for every input. Its "
+        "extrapolation error is the floor a model must beat to show "
+        "any periodic extrapolation.\n\n"
         f"{table}\n"
     )
 

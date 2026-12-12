@@ -1,0 +1,39 @@
+{
+  "model_name": "constant",
+  "dataset_name": "sine",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "training_metrics": {
+    "mse": {
+      "mean": 0.498046875,
+      "std": 0.0
+    },
+    "mae": {
+      "mean": 0.6341249346733093,
+      "std": 0.0
+    },
+    "rmse": {
+      "mean": 0.7057243619147634,
+      "std": 0.0
+    }
+  },
+  "extrapolation_metrics": {
+    "mse": {
+      "mean": 0.4990234375,
+      "std": 0.0
+    },
+    "mae": {
+      "mean": 0.6353743672370911,
+      "std": 0.0
+    },
+    "rmse": {
+      "mean": 0.7064159097160821,
+      "std": 0.0
+    }
+  }
+}

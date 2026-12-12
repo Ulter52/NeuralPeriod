@@ -1,0 +1,28 @@
+{
+  "model_name": "constant",
+  "dataset_name": "multi_frequency",
+  "config": {
+    "train_start": 0.0,
+    "train_end": 12.566370614359172,
+    "test_end": 37.69911184307752,
+    "train_points": 256,
+    "test_points": 512,
+    "epochs": 3000,
+    "learning_rate": 0.001,
+    "seed": 2
+  },
+  "training_metrics": {
+    "mse": 0.62255859375,
+    "mae": 0.6341009140014648,
+    "rmse": 0.7890238233095374,
+    "nmse": 1.0000000957414308,
+    "r2": -1.1920928955078125e-07
+  },
+  "extrapolation_metrics": {
+    "mse": 0.6237792372703552,
+    "mae": 0.6353683471679688,
+    "rmse": 0.7897969595221009,
+    "nmse": 1.0,
+    "r2": 0.0
+  }
+}

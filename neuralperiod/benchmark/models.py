@@ -3,8 +3,10 @@
 from dataclasses import dataclass
 
 from neuralperiod.benchmark.runner import ModelFactory
+from neuralperiod.models.constant import ConstantPredictor
 from neuralperiod.models.mlp import MLP
 from neuralperiod.models.siren import SIREN
+from neuralperiod.models.snake import Snake
 
 
 @dataclass(frozen=True)
@@ -39,6 +41,26 @@ def make_siren() -> SIREN:
     )
 
 
+def make_snake_mlp() -> MLP:
+    """Create the MLP baseline with Snake activations instead of Tanh."""
+
+    return MLP(
+        input_dim=1,
+        hidden_dim=128,
+        hidden_layers=3,
+        output_dim=1,
+        activation=Snake,
+    )
+
+
+def make_constant() -> ConstantPredictor:
+    """Create the constant-prediction reference baseline."""
+
+    return ConstantPredictor(
+        output_dim=1,
+    )
+
+
 MODELS: dict[str, ModelSpec] = {
     "mlp": ModelSpec(
         factory=make_mlp,
@@ -47,6 +69,14 @@ MODELS: dict[str, ModelSpec] = {
     "siren": ModelSpec(
         factory=make_siren,
         learning_rate=1e-4,
+    ),
+    "snake": ModelSpec(
+        factory=make_snake_mlp,
+        learning_rate=1e-3,
+    ),
+    "constant": ModelSpec(
+        factory=make_constant,
+        learning_rate=1e-3,
     ),
 }
 

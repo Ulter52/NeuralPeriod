@@ -1,12 +1,16 @@
 """Run the complete NeuralPeriod benchmark suite."""
 
+import argparse
+
 from neuralperiod.benchmark.config import BenchmarkConfig
 from neuralperiod.benchmark.suite import BenchmarkSuite
 
 
 MODELS = (
+    "constant",
     "mlp",
     "siren",
+    "snake",
 )
 
 DATASETS = (
@@ -24,8 +28,28 @@ SEEDS = (
 )
 
 
+def parse_args() -> argparse.Namespace:
+    """Parse command-line options."""
+
+    parser = argparse.ArgumentParser(
+        description="Run the NeuralPeriod benchmark suite.",
+    )
+
+    parser.add_argument(
+        "--models",
+        nargs="+",
+        choices=MODELS,
+        default=list(MODELS),
+        help="Models to run (default: all).",
+    )
+
+    return parser.parse_args()
+
+
 def main() -> None:
     """Run all registered benchmark combinations."""
+
+    models = tuple(parse_args().models)
 
     config = BenchmarkConfig()
 
@@ -38,12 +62,12 @@ def main() -> None:
     print("\nNeuralPeriod Benchmark Suite")
     print("=" * 50)
 
-    print(f"Models:   {', '.join(MODELS)}")
+    print(f"Models:   {', '.join(models)}")
     print(f"Datasets: {', '.join(DATASETS)}")
     print(f"Seeds:    {SEEDS}")
 
     total_runs = (
-        len(MODELS)
+        len(models)
         * len(DATASETS)
         * len(SEEDS)
     )
@@ -52,7 +76,7 @@ def main() -> None:
     print("=" * 50)
 
     results = suite.run(
-        model_names=MODELS,
+        model_names=models,
         dataset_names=DATASETS,
     )
 
@@ -60,6 +84,12 @@ def main() -> None:
     print("=" * 50)
 
     for result in results:
+        training_mse = (
+            result.aggregate
+            .training_metrics
+            .mse
+        )
+
         mse = (
             result.aggregate
             .extrapolation_metrics
@@ -69,7 +99,8 @@ def main() -> None:
         print(
             f"{result.model_name:8s} "
             f"| {result.dataset_name:16s} "
-            f"| MSE: {mse.mean:.6f} "
+            f"| Train MSE: {training_mse.mean:.6f} "
+            f"| Extrapolation MSE: {mse.mean:.6f} "
             f"± {mse.std:.6f}"
         )
 

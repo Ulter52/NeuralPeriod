@@ -1,0 +1,39 @@
+{
+  "model_name": "constant",
+  "dataset_name": "multi_frequency",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "training_metrics": {
+    "mse": {
+      "mean": 0.62255859375,
+      "std": 0.0
+    },
+    "mae": {
+      "mean": 0.6341009140014648,
+      "std": 0.0
+    },
+    "rmse": {
+      "mean": 0.7890238233095374,
+      "std": 0.0
+    }
+  },
+  "extrapolation_metrics": {
+    "mse": {
+      "mean": 0.6237792372703552,
+      "std": 0.0
+    },
+    "mae": {
+      "mean": 0.6353683471679688,
+      "std": 0.0
+    },
+    "rmse": {
+      "mean": 0.7897969595221009,
+      "std": 0.0
+    }
+  }
+}
