@@ -34,7 +34,7 @@ def format_metric(
 def build_comparison_table(
     results: list[dict],
 ) -> str:
-    """Create a Markdown comparison table."""
+    """Create a benchmark comparison table."""
 
     if not results:
         raise ValueError(
@@ -42,21 +42,24 @@ def build_comparison_table(
         )
 
     lines = [
-        "| Model | Dataset | Extrapolation MSE | "
-        "Extrapolation MAE | Extrapolation RMSE |",
-        "| --- | --- | ---: | ---: | ---: |",
+        "| Model | Dataset | Training MSE | "
+        "Extrapolation MSE | Extrapolation NMSE | "
+        "Extrapolation R² |",
+        "| --- | --- | ---: | ---: | ---: | ---: |",
     ]
 
     for result in results:
-        metrics = result["extrapolation_metrics"]
+        training = result["training_metrics"]
+        extrapolation = result["extrapolation_metrics"]
 
         lines.append(
             "| "
             f"{result['model_name']} | "
             f"{result['dataset_name']} | "
-            f"{format_metric(metrics['mse'])} | "
-            f"{format_metric(metrics['mae'])} | "
-            f"{format_metric(metrics['rmse'])} |"
+            f"{format_metric(training['mse'])} | "
+            f"{format_metric(extrapolation['mse'])} | "
+            f"{format_metric(extrapolation['nmse'])} | "
+            f"{format_metric(extrapolation['r2'])} |"
         )
 
     return "\n".join(lines)

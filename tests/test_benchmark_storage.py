@@ -22,11 +22,15 @@ def create_test_result() -> BenchmarkResult:
             mse=0.1,
             mae=0.2,
             rmse=0.3,
+            nmse=0.4,
+            r2=0.5,
         ),
         extrapolation_metrics=EvaluationMetrics(
             mse=1.0,
             mae=1.1,
             rmse=1.2,
+            nmse=1.3,
+            r2=-0.3,
         ),
     )
 
@@ -68,8 +72,9 @@ def test_saved_result_can_be_loaded(tmp_path) -> None:
     assert loaded["config"]["epochs"] == 10
 
     assert loaded["training_metrics"]["mse"] == 0.1
+    assert loaded["training_metrics"]["nmse"] == 0.4
+    assert loaded["training_metrics"]["r2"] == 0.5
 
-    assert (
-        loaded["extrapolation_metrics"]["mse"]
-        == 1.0
-    )
+    assert loaded["extrapolation_metrics"]["mse"] == 1.0
+    assert loaded["extrapolation_metrics"]["nmse"] == 1.3
+    assert loaded["extrapolation_metrics"]["r2"] == -0.3
