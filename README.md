@@ -113,32 +113,41 @@ These measurements establish the initial NeuralPeriod baseline. Future architect
 
 ## 🔬 Benchmark Suite Results
 
-NeuralPeriod evaluates models using a standardized multi-seed periodic extrapolation protocol.
+NeuralPeriod evaluates whether a model can both fit an observed periodic signal and continue that structure beyond the training interval.
 
-The current benchmark suite contains three periodic signals:
+All neural models are evaluated across five random seeds. Results are reported as mean ± standard deviation.
 
-- Sine
-- Cosine
-- Multi-frequency: `sin(x) + 0.5 sin(2x)`
+A learned **CONSTANT** predictor is included as a reference baseline. For extrapolation, a model must outperform this trivial reference before lower error can be interpreted as evidence of useful periodic extrapolation.
 
-Each model is evaluated across five random seeds. Results are reported as mean ± standard deviation.
+| Model | Dataset | Training MSE | Extrapolation MSE | Extrapolation NMSE | Extrapolation R² |
+| --- | --- | ---: | ---: | ---: | ---: |
+| CONSTANT | Sine | 0.498047 ± 0.000000 | **0.499023 ± 0.000000** | **1.000000 ± 0.000000** | **0.000000 ± 0.000000** |
+| CONSTANT | Cosine | 0.501938 ± 0.000000 | **0.500977 ± 0.000000** | **1.000008 ± 0.000000** | **-0.000008 ± 0.000000** |
+| CONSTANT | Multi-frequency | 0.622559 ± 0.000000 | **0.623779 ± 0.000000** | **1.000000 ± 0.000000** | **0.000000 ± 0.000000** |
+| MLP | Sine | 0.000051 ± 0.000054 | 4.098638 ± 0.870858 | 8.213317 ± 1.745125 | -7.213317 ± 1.745125 |
+| MLP | Cosine | 0.005012 ± 0.005581 | 10.995535 ± 4.085468 | 21.948370 ± 8.155070 | -20.948370 ± 8.155070 |
+| MLP | Multi-frequency | 0.000239 ± 0.000105 | 7.373196 ± 1.438033 | 11.820202 ± 2.305356 | -10.820202 ± 2.305356 |
+| SIREN | Sine | ~0 | 0.563447 ± 0.094267 | 1.129099 ± 0.188902 | -0.129099 ± 0.188902 |
+| SIREN | Cosine | ~0 | 0.605555 ± 0.106359 | 1.208759 ± 0.212306 | -0.208759 ± 0.212306 |
+| SIREN | Multi-frequency | ~0 | 0.703604 ± 0.088159 | 1.127969 ± 0.141331 | -0.127969 ± 0.141331 |
+| Snake | Sine | 0.000030 ± 0.000054 | 0.667587 ± 0.142444 | 1.337787 ± 0.285446 | -0.337787 ± 0.285446 |
+| Snake | Cosine | 0.004520 ± 0.009039 | 0.639610 ± 0.328756 | 1.276737 ± 0.656235 | -0.276737 ± 0.656235 |
+| Snake | Multi-frequency | 0.000022 ± 0.000030 | 0.860494 ± 0.166635 | 1.379485 ± 0.267138 | -0.379485 ± 0.267138 |
 
-| Model | Dataset | Extrapolation MSE | Extrapolation MAE | Extrapolation RMSE |
-| --- | --- | ---: | ---: | ---: |
-| MLP | Sine | 4.098638 ± 0.870858 | 1.815512 ± 0.229716 | 2.011635 ± 0.227951 |
-| MLP | Cosine | 10.995535 ± 4.085468 | 3.097786 ± 0.635936 | 3.252631 ± 0.644925 |
-| MLP | Multi-frequency | 7.373196 ± 1.438033 | 2.509688 ± 0.280049 | 2.701191 ± 0.277066 |
-| SIREN | Sine | **0.502372 ± 0.003616** | **0.636399 ± 0.002570** | **0.708777 ± 0.002553** |
-| SIREN | Cosine | **0.504542 ± 0.004483** | **0.639031 ± 0.002898** | **0.710304 ± 0.003149** |
-| SIREN | Multi-frequency | **0.627089 ± 0.001661** | **0.642516 ± 0.001667** | **0.791889 ± 0.001049** |
+### Current finding
 
-Under the current benchmark suite, SIREN consistently achieves substantially lower extrapolation error than the standard Tanh MLP across all three tested periodic signals.
+The neural models can fit the observed periodic signals extremely accurately, but none of the tested architectures beats the constant reference baseline on average over the extrapolation interval.
 
-SIREN also exhibits much lower variation across random seeds under these experimental conditions.
+SIREN is particularly informative: with a stable learning rate it achieves essentially zero training error, yet its extrapolation NMSE remains above 1 and its R² remains below 0 across all three datasets.
 
-These results should not be interpreted as evidence that SIREN solves periodic extrapolation in general. The current suite contains a limited set of synthetic periodic functions, and broader evaluation across frequencies, amplitudes, phases, noise levels, extrapolation distances, and model families is still needed.
+This demonstrates an important distinction between **interpolation and extrapolation**: accurately fitting samples from a periodic function does not necessarily mean that a neural network has learned the periodic rule required to continue that function outside the observed interval.
 
-Machine-readable results for individual seeds and aggregate measurements are available in `results/benchmarks/`.
+Snake substantially improves over the standard Tanh MLP in raw extrapolation error, but under the current configuration it also does not outperform the constant reference baseline on average.
+
+These results are limited to the current synthetic datasets, training intervals, architectures, and optimization settings. They should not be interpreted as a general impossibility result for neural-network periodic extrapolation.
+
+Full per-seed and aggregate benchmark results are available in `results/benchmarks/`.
+
 ## 🤝 Contributing
 
 NeuralPeriod is open to contributors interested in machine learning, neural networks, time-series modelling, signal processing, or experimental research.
