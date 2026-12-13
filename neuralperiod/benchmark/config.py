@@ -16,6 +16,8 @@ class BenchmarkConfig:
     train_points: int = 256
     test_points: int = 512
 
+    noise_std: float = 0.0
+
     epochs: int = 3000
     learning_rate: float = 1e-3
 
@@ -42,6 +44,11 @@ class BenchmarkConfig:
         if self.test_points <= 0:
             raise ValueError(
                 "test_points must be greater than zero"
+            )
+
+        if not np.isfinite(self.noise_std) or self.noise_std < 0:
+            raise ValueError(
+                "noise_std must be a finite value greater than or equal to zero"
             )
 
         if self.epochs <= 0:

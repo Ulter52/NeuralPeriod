@@ -16,6 +16,8 @@ def test_default_benchmark_configuration() -> None:
     assert config.train_points == 256
     assert config.test_points == 512
 
+    assert config.noise_std == 0.0
+
     assert config.epochs == 3000
     assert config.learning_rate == pytest.approx(1e-3)
 
@@ -42,4 +44,10 @@ def test_invalid_epoch_count() -> None:
     with pytest.raises(ValueError):
         BenchmarkConfig(
             epochs=0,
+        )
+
+def test_invalid_noise_std() -> None:
+    with pytest.raises(ValueError):
+        BenchmarkConfig(
+            noise_std=-0.1,
         )
