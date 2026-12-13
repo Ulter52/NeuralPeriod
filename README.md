@@ -147,6 +147,7 @@ Snake substantially improves over the standard Tanh MLP in raw extrapolation err
 These results are limited to the current synthetic datasets, training intervals, architectures, and optimization settings. They should not be interpreted as a general impossibility result for neural-network periodic extrapolation.
 
 Full per-seed and aggregate benchmark results are available in `results/benchmarks/`.
+See the [benchmark guide](docs/benchmark-guide.md) to reproduce them or add a model.
 
 
 ## 🎯 Frequency Recovery Experiments
