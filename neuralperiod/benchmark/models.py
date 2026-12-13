@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 from neuralperiod.benchmark.runner import ModelFactory
 from neuralperiod.models.constant import ConstantPredictor
+from neuralperiod.models.harmonic import HarmonicModel
+from neuralperiod.models.learned_harmonic import make_learned_harmonic
 from neuralperiod.models.mlp import MLP
 from neuralperiod.models.siren import SIREN
 from neuralperiod.models.snake import Snake
@@ -61,7 +63,19 @@ def make_constant() -> ConstantPredictor:
     )
 
 
+def make_learned_frequency() -> HarmonicModel:
+    """Create a harmonic model with a learnable frequency."""
+
+    return make_learned_harmonic(
+        initial_frequency=0.8,
+    )
+
+
 MODELS: dict[str, ModelSpec] = {
+    "constant": ModelSpec(
+        factory=make_constant,
+        learning_rate=1e-3,
+    ),
     "mlp": ModelSpec(
         factory=make_mlp,
         learning_rate=1e-3,
@@ -74,8 +88,8 @@ MODELS: dict[str, ModelSpec] = {
         factory=make_snake_mlp,
         learning_rate=1e-3,
     ),
-    "constant": ModelSpec(
-        factory=make_constant,
+    "learned_harmonic": ModelSpec(
+        factory=make_learned_frequency,
         learning_rate=1e-3,
     ),
 }
