@@ -234,65 +234,145 @@ Future experiments will investigate whether alternative parameterizations, optim
 
 ## 🤝 Contributing
 
-NeuralPeriod is open to contributors interested in machine learning, neural networks, time-series modelling, signal processing, or experimental research.
+NeuralPeriod is open to contributors interested in machine learning, neural networks, time-series modelling, signal processing, scientific computing, visualization, testing, and experimental research.
+
+Contributions of all experience levels are welcome.
+
+### Ways to Contribute
 
 You can contribute by:
 
-- Implementing new models
-- Adding activation functions
-- Creating periodic datasets
-- Improving evaluation metrics
-- Reproducing research approaches
-- Running and documenting experiments
+- Implementing new models and baselines
+- Adding periodic activation functions
+- Creating new periodic datasets
+- Adding evaluation metrics
+- Improving benchmark infrastructure
+- Running reproducible experiments
 - Adding visualizations
-- Writing tests
+- Writing and improving tests
 - Improving documentation
-- Proposing new research ideas
+- Fixing bugs
+- Reproducing research approaches
+- Investigating failed approaches
+- Proposing new research directions
 
-Both **positive and negative experimental results are valuable**. An approach that fails can still help others understand the problem better.
+Both positive and negative experimental results are valuable when they are clearly documented and reproducible.
 
-If you have an idea, open an **Issue** to discuss it or submit a **Pull Request** with your experiment.
+### Looking for a Place to Start?
+
+Check the repository's open issues for:
+
+- `good first issue` — smaller, well-scoped tasks suitable for new contributors
+- `help wanted` — contributions where community help is especially welcome
+- `experiment` — reproducible experimental work
+- `research` — larger ideas that may require discussion before implementation
+
+If you want to work on an issue, leave a comment describing your intended approach before starting. This helps avoid duplicate work.
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request. It contains development setup instructions, testing requirements, experiment guidelines, and the contribution workflow.
 
 ## 🗺️ Roadmap
 
-- [ ] Build a simple periodic dataset generator
-- [ ] Implement a basic MLP baseline
-- [ ] Visualize interpolation vs extrapolation
-- [ ] Add standardized evaluation metrics
-- [ ] Implement periodic activation baselines
-- [ ] Experiment with Fourier features
-- [ ] Add SIREN experiments
-- [ ] Add multi-frequency datasets
-- [ ] Create reproducible benchmark experiments
+### Completed
+
+- [x] Build a periodic dataset generator
+- [x] Implement a basic MLP baseline
+- [x] Visualize interpolation vs extrapolation
+- [x] Add standardized evaluation metrics
+- [x] Implement periodic activation baseline
+- [x] Add SIREN experiments
+- [x] Create reproducible benchmark experiments
+- [x] Add multi-seed benchmark evaluation
+- [x] Add learnable harmonic frequency baseline
+- [x] Analyze learned frequency recovery
+- [x] Run frequency initialization sweeps
+- [x] Map the empirical frequency recovery basin
+
+### Open for Contributions
+
+- [ ] Add a Fourier feature baseline
+- [ ] Add multi-frequency periodic datasets
+- [ ] Add noisy periodic datasets
+- [ ] Add frequency-estimation baselines
+- [ ] Explore alternative frequency parameterizations
+- [ ] Investigate optimization strategies for frequency recovery
+- [ ] Add additional periodic activation functions
+- [ ] Improve benchmark visualizations
+- [ ] Add additional extrapolation metrics
+- [ ] Add more benchmark datasets
+- [ ] Improve experiment configuration and reproducibility
 - [ ] Compare community-submitted approaches
 
 ## 🛠️ Technology
 
-The initial implementation will use:
+NeuralPeriod currently uses:
 
 - Python
 - PyTorch
 - NumPy
 - Matplotlib
+- pytest
 
-Additional tools and approaches are welcome as the project evolves.
+Additional tools and approaches are welcome when they provide a clear benefit to the project.
+
+## 🌱 Contributor Workflow
+
+A typical contribution looks like:
+
+1. Find an open issue or propose a new idea.
+2. Comment on the issue before starting substantial work.
+3. Fork the repository.
+4. Create a focused branch for your contribution.
+5. Implement the change.
+6. Add or update tests when appropriate.
+7. Run the full test suite.
+8. Document experimental results when applicable.
+9. Open a pull request describing what changed and why.
+10. Respond to review feedback and update the PR if necessary.
+
+Please keep pull requests focused on one contribution whenever possible.
+
+## 🔬 Research Contributions
+
+Research-oriented contributions are especially welcome.
+
+Potential directions include:
+
+- Fourier feature representations
+- Alternative periodic activation functions
+- Multi-frequency signal learning
+- Noisy periodic signals
+- Frequency initialization strategies
+- Frequency-estimation methods
+- Alternative frequency parameterizations
+- Optimization strategies for frequency recovery
+- Spectral or frequency-aware losses
+- Periodic extrapolation metrics
+- Additional neural representations
+- Robustness experiments
+- Ablation studies
+
+If an idea requires a substantial architectural or experimental change, please open an issue first so the approach can be discussed.
 
 ## 📜 License
 
-This project is licensed under the MIT License. See the `LICENSE` file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ## ⭐ Get Involved
 
-NeuralPeriod is at an early stage, which means this is a great time to contribute.
+NeuralPeriod is actively evolving, and contributions are welcome.
 
-If you're interested in the problem:
+If you're interested in periodic learning and neural extrapolation:
 
-- ⭐ Star the repository
-- 🍴 Fork the project
-- 💡 Open an issue with an idea
-- 🧪 Run an experiment
-- 🔧 Submit a pull request
+- ⭐ Star the repository if you find the project useful
+- 🐛 Report bugs or reproducibility problems
+- 💡 Open an issue with an experiment or research idea
+- 🧪 Reproduce an existing experiment
+- 🛠️ Pick up an open contribution task
+- 🔀 Submit a pull request
+- 💬 Participate in technical discussions
 
----
+Repository:
 
-**NeuralPeriod — Train on cycles. Predict beyond them.**
+https://github.com/Ultra1985/NeuralPeriod
+
