@@ -148,6 +148,90 @@ These results are limited to the current synthetic datasets, training intervals,
 
 Full per-seed and aggregate benchmark results are available in `results/benchmarks/`.
 
+
+## 🎯 Frequency Recovery Experiments
+
+The benchmark results show that MLP, SIREN, and Snake can fit the observed periodic signals while still failing to beat the constant reference baseline during extrapolation.
+
+This raises a more specific question:
+
+> Can periodic extrapolation succeed when the model explicitly represents the underlying frequency?
+
+### Harmonic Baseline
+
+NeuralPeriod includes an explicit harmonic model of the form:
+
+`y = A sin(ωx + φ) + b`
+
+where:
+
+- `A` is amplitude
+- `ω` is frequency
+- `φ` is phase
+- `b` is bias
+
+Two variants are evaluated:
+
+- **Oracle harmonic:** the true frequency is supplied to the model.
+- **Learned harmonic:** frequency is trainable and must be recovered from the observed data.
+
+### Sine Frequency Recovery
+
+For the sine benchmark, the true frequency is `ω = 1`.
+
+Starting the learned harmonic model from `ω = 0.8` produced:
+
+| Metric | Result |
+| --- | ---: |
+| Initial frequency | 0.800000 |
+| Learned frequency | 0.999960 |
+| Training MSE | ~1e-8 |
+| Extrapolation MSE | ~2.8e-7 |
+| Extrapolation NMSE | ~5.6e-7 |
+| Extrapolation R² | ~0.999999 |
+
+The oracle harmonic model, which is given the correct frequency directly, achieves effectively perfect extrapolation.
+
+This demonstrates that explicitly representing frequency can enable periodic extrapolation on the sine benchmark.
+
+### Sensitivity to Frequency Initialization
+
+Frequency recovery is not guaranteed from every initialization.
+
+A dense sweep around the true sine frequency produced the following behavior:
+
+| Initial frequency range | Outcome |
+| --- | --- |
+| `0.50 – 0.65` | Frequency recovery failed |
+| `0.70 – 1.35` | Frequency recovered successfully |
+| `1.40 – 1.50` | Frequency recovery failed |
+
+For example:
+
+| Initial ω | Learned ω | Extrapolation NMSE | R² | Recovered |
+| ---: | ---: | ---: | ---: | :---: |
+| 0.65 | 0.139849 | 1.997204 | -0.997204 | ❌ |
+| 0.70 | 0.999741 | 0.000023 | 0.999977 | ✅ |
+| 0.80 | 0.999960 | 0.000001 | 0.999999 | ✅ |
+| 1.00 | 1.000000 | 0.000000 | 1.000000 | ✅ |
+| 1.20 | 1.000036 | 0.000000 | 1.000000 | ✅ |
+| 1.35 | 1.000062 | 0.000001 | 0.999999 | ✅ |
+| 1.40 | 1.687728 | 1.044614 | -0.044614 | ❌ |
+
+Under the current optimization settings, the observed recovery basin is therefore approximately `0.70 ≤ ω₀ ≤ 1.35`.
+
+This boundary is an empirical result of the current experiment, not a general theoretical guarantee.
+
+### Current Interpretation
+
+These experiments suggest an important distinction:
+
+**Representing periodic structure explicitly can make extrapolation possible, but optimization must still identify the correct frequency.**
+
+The generic neural architectures tested so far can fit the observed samples without discovering a representation that continues the periodic signal. The harmonic model can extrapolate almost perfectly when it recovers the underlying frequency, but its success is sensitive to initialization.
+
+Future experiments will investigate whether alternative parameterizations, optimization strategies, multiple-frequency models, and frequency-estimation methods can make frequency recovery more robust.
+
 ## 🤝 Contributing
 
 NeuralPeriod is open to contributors interested in machine learning, neural networks, time-series modelling, signal processing, or experimental research.
