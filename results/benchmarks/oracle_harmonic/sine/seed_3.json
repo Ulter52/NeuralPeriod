@@ -1,0 +1,28 @@
+{
+  "model_name": "oracle_harmonic",
+  "dataset_name": "sine",
+  "config": {
+    "train_start": 0.0,
+    "train_end": 12.566370614359172,
+    "test_end": 37.69911184307752,
+    "train_points": 256,
+    "test_points": 512,
+    "epochs": 3000,
+    "learning_rate": 0.001,
+    "seed": 3
+  },
+  "training_metrics": {
+    "mse": 5.571549124838704e-11,
+    "mae": 7.223777629405959e-06,
+    "rmse": 7.464281026889799e-06,
+    "nmse": 1.1186796674185946e-10,
+    "r2": 0.999999999888132
+  },
+  "extrapolation_metrics": {
+    "mse": 5.4991480119559455e-11,
+    "mae": 7.197464583441615e-06,
+    "rmse": 7.415624054626789e-06,
+    "nmse": 1.1019819108107413e-10,
+    "r2": 0.9999999998898018
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "model_name": "learned_harmonic",
+  "dataset_name": "sine",
+  "config": {
+    "train_start": 0.0,
+    "train_end": 12.566370614359172,
+    "test_end": 37.69911184307752,
+    "train_points": 256,
+    "test_points": 512,
+    "epochs": 3000,
+    "learning_rate": 0.001,
+    "seed": 5
+  },
+  "training_metrics": {
+    "mse": 1.388565618043458e-08,
+    "mae": 9.015461546368897e-05,
+    "rmse": 0.00011783741417917562,
+    "nmse": 2.7880219468166686e-08,
+    "r2": 0.999999972119781
+  },
+  "extrapolation_metrics": {
+    "mse": 2.793457838379254e-07,
+    "mae": 0.00043769198236986995,
+    "rmse": 0.0005285317245330931,
+    "nmse": 5.597848975538857e-07,
+    "r2": 0.999999440215106
+  }
+}
