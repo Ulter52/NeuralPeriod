@@ -40,6 +40,7 @@ def generate_periodic_dataset(
     test_end: float = 12 * np.pi,
     train_points: int = 256,
     test_points: int = 512,
+    phase: float = 0.0,
 ) -> PeriodicDataset:
     """
     Generate training and extrapolation samples from a periodic function.
@@ -61,6 +62,10 @@ def generate_periodic_dataset(
         Number of training samples.
     test_points:
         Number of extrapolation samples.
+    phase:
+        Input shift for both target splits. Evaluates function(x + phase)
+        without moving the sample coordinates. For sine_function this is
+        a phase in radians. For custom functions it uses the units of x.
 
     Returns
     -------
@@ -104,8 +109,8 @@ def generate_periodic_dataset(
     )
 
     # Generate target values.
-    y_train = function(x_train).astype(np.float32)
-    y_test = function(x_test).astype(np.float32)
+    y_train = function(x_train + phase).astype(np.float32)
+    y_test = function(x_test + phase).astype(np.float32)
 
     # Convert NumPy arrays to PyTorch column tensors.
     return PeriodicDataset(

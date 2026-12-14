@@ -77,3 +77,20 @@ def test_invalid_training_range_raises_error() -> None:
             train_start=10.0,
             train_end=5.0,
         )
+
+@pytest.mark.parametrize("phase", [0.0, np.pi / 2, -np.pi / 4])
+def test_phase_shifts_targets_only(phase: float) -> None:
+    options = dict(train_points=17, test_points=23)
+    original = generate_periodic_dataset(**options)
+    shifted = generate_periodic_dataset(phase=phase, **options)
+    repeated = generate_periodic_dataset(phase=phase, **options)
+
+    for split, size in [("train", 17), ("test", 23)]:
+        x = getattr(shifted, f"x_{split}")
+        y = getattr(shifted, f"y_{split}")
+        assert x.shape == y.shape == (size, 1)
+        assert torch.equal(x, getattr(original, f"x_{split}"))
+        assert torch.equal(y, getattr(repeated, f"y_{split}"))
+        torch.testing.assert_close(y, torch.sin(x + phase))
+        if phase == 0:
+            assert torch.equal(y, getattr(original, f"y_{split}"))
