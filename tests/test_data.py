@@ -78,6 +78,7 @@ def test_invalid_training_range_raises_error() -> None:
             train_end=5.0,
         )
 
+
 @pytest.mark.parametrize("phase", [0.0, np.pi / 2, -np.pi / 4])
 def test_phase_shifts_targets_only(phase: float) -> None:
     options = dict(train_points=17, test_points=23)
@@ -94,3 +95,19 @@ def test_phase_shifts_targets_only(phase: float) -> None:
         torch.testing.assert_close(y, torch.sin(x + phase))
         if phase == 0:
             assert torch.equal(y, getattr(original, f"y_{split}"))
+
+
+def test_input_shift_scales_angular_phase_with_frequency() -> None:
+    """A pi/4 input shift advances a double-frequency sine by pi/2."""
+
+    def double_frequency(x: np.ndarray) -> np.ndarray:
+        return np.sin(2 * x)
+
+    dataset = generate_periodic_dataset(
+        function=double_frequency,
+        phase=np.pi / 4,
+    )
+
+    # sin(2x + pi/2) = cos(2x), an independent reference for both splits.
+    torch.testing.assert_close(dataset.y_train, torch.cos(2 * dataset.x_train))
+    torch.testing.assert_close(dataset.y_test, torch.cos(2 * dataset.x_test))

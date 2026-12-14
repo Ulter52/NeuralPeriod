@@ -63,9 +63,10 @@ def generate_periodic_dataset(
     test_points:
         Number of extrapolation samples.
     phase:
-        Input shift for both target splits. Evaluates function(x + phase)
-        without moving the sample coordinates. For sine_function this is
-        a phase in radians. For custom functions it uses the units of x.
+        Input-domain shift in the same units as x. Both splits evaluate
+        function(x + phase) while keeping the sample coordinates fixed.
+        For sin(ωx), the resulting angular phase shift is ω * phase radians.
+        For example, sin(2x) with phase=π/4 gives sin(2x + π/2).
 
     Returns
     -------
