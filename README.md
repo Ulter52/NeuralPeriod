@@ -171,6 +171,12 @@ where:
 - `φ` is phase
 - `b` is bias
 
+The dataset generator's `phase` parameter shifts the input to the function.
+For a shift `s`, both training and test targets use `f(x + s)` at the original
+sample coordinates. For `f(x) = sin(ωx)`, this gives `sin(ωx + ωs)`, so the
+angular phase in the model above is `φ = ωs`. For example, with `ω = 2` and
+`phase=np.pi / 4`, the angular shift is `π/2` and the target at `x = 0` is 1.
+
 Two variants are evaluated:
 
 - **Oracle harmonic:** the true frequency is supplied to the model.
