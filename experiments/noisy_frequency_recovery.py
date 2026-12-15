@@ -1,5 +1,8 @@
 """Measure frequency recovery under noisy training observations."""
 
+import csv
+from pathlib import Path
+
 import torch
 
 from neuralperiod.benchmark.config import BenchmarkConfig
@@ -41,6 +44,11 @@ NOISE_LEVELS = (
 
 NOISE_SEEDS = (0, 1, 2, 3, 4)
 
+OUTPUT_PATH = Path(
+    "results/frequency_recovery/"
+    "noisy_frequency_recovery.csv"
+)
+
 
 def main() -> None:
     """Measure recovery probability across noise and initialization."""
@@ -48,6 +56,13 @@ def main() -> None:
     config = BenchmarkConfig(
         learning_rate=1e-3,
     )
+
+    OUTPUT_PATH.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    rows: list[dict[str, float]] = []
 
     print("\nNeuralPeriod Noisy Frequency Recovery")
     print("=" * 70)
@@ -115,6 +130,16 @@ def main() -> None:
                 / len(learned_frequencies)
             )
 
+            rows.append(
+                {
+                    "noise_std": noise_std,
+                    "initial_frequency": initial_frequency,
+                    "recovery_rate": recovery_rate,
+                    "mean_learned_frequency": mean_frequency,
+                    "mean_frequency_error": mean_error,
+                }
+            )
+
             print(
                 f"{noise_std:7.2f} | "
                 f"{initial_frequency:9.2f} | "
@@ -122,6 +147,29 @@ def main() -> None:
                 f"{mean_frequency:14.6f} | "
                 f"{mean_error:10.6f}"
             )
+
+    with OUTPUT_PATH.open(
+        "w",
+        newline="",
+        encoding="utf-8",
+    ) as file:
+        writer = csv.DictWriter(
+            file,
+            fieldnames=[
+                "noise_std",
+                "initial_frequency",
+                "recovery_rate",
+                "mean_learned_frequency",
+                "mean_frequency_error",
+            ],
+        )
+
+        writer.writeheader()
+        writer.writerows(rows)
+
+    print(
+        f"\nSaved noisy recovery results to {OUTPUT_PATH}"
+    )
 
 
 if __name__ == "__main__":
