@@ -3,6 +3,7 @@
 import csv
 from pathlib import Path
 
+import numpy as np
 import torch
 
 from neuralperiod.benchmark.config import BenchmarkConfig
@@ -18,6 +19,9 @@ from neuralperiod.models.learned_harmonic import (
     make_learned_harmonic,
 )
 from neuralperiod.training.trainer import train_model
+from neuralperiod.visualization.plots import (
+    plot_recovery_heatmap,
+)
 
 
 INITIAL_FREQUENCIES = (
@@ -47,6 +51,11 @@ NOISE_SEEDS = (0, 1, 2, 3, 4)
 OUTPUT_PATH = Path(
     "results/frequency_recovery/"
     "noisy_frequency_recovery.csv"
+)
+
+HEATMAP_PATH = (
+    "results/frequency_recovery/"
+    "noisy_recovery_heatmap.png"
 )
 
 
@@ -169,6 +178,34 @@ def main() -> None:
 
     print(
         f"\nSaved noisy recovery results to {OUTPUT_PATH}"
+    )
+
+    recovery_rates = np.array(
+        [
+            [
+                next(
+                    row["recovery_rate"]
+                    for row in rows
+                    if row["noise_std"] == noise_std
+                    and row["initial_frequency"]
+                    == initial_frequency
+                )
+                for initial_frequency in INITIAL_FREQUENCIES
+            ]
+            for noise_std in NOISE_LEVELS
+        ],
+        dtype=float,
+    )
+
+    plot_recovery_heatmap(
+        recovery_rates=recovery_rates,
+        initial_frequencies=list(INITIAL_FREQUENCIES),
+        noise_levels=list(NOISE_LEVELS),
+        output_path=HEATMAP_PATH,
+    )
+
+    print(
+        f"Saved recovery heatmap to {HEATMAP_PATH}"
     )
 
 
