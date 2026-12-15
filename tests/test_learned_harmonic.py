@@ -1,68 +1,75 @@
-"""Tests for the learnable harmonic baseline."""
+"""Tests for the learnable harmonic model utilities."""
 
+import pytest
 import torch
 
 from neuralperiod.models.learned_harmonic import (
+    get_frequency,
     make_learned_harmonic,
 )
+from neuralperiod.models.mlp import MLP
 
 
-def test_frequency_is_trainable() -> None:
-    """Learned harmonic frequency should be trainable."""
-
-    model = make_learned_harmonic()
-
-    parameter_names = {
-        name
-        for name, _ in model.named_parameters()
-    }
-
-    assert "frequency" in parameter_names
-
-
-def test_default_initial_frequency() -> None:
-    """Default model should start from frequency 0.8."""
-
-    model = make_learned_harmonic()
-
-    assert torch.isclose(
-        model.frequency.detach(),
-        torch.tensor(0.8),
-    )
-
-
-def test_custom_initial_frequency() -> None:
-    """Initial frequency should be configurable."""
+def test_get_frequency_returns_initial_frequency() -> None:
+    """Frequency helper should expose the model frequency."""
 
     model = make_learned_harmonic(
-        initial_frequency=0.5,
+        initial_frequency=0.75,
     )
 
-    assert torch.isclose(
-        model.frequency.detach(),
-        torch.tensor(0.5),
+    frequency = get_frequency(model)
+
+    assert frequency == pytest.approx(0.75)
+
+
+def test_get_frequency_rejects_non_harmonic_model() -> None:
+    """Frequency tracking should reject incompatible models."""
+
+    model = MLP(
+        hidden_dim=16,
+        hidden_layers=1,
     )
 
+    with pytest.raises(
+        TypeError,
+        match="Frequency tracking requires a HarmonicModel",
+    ):
+        get_frequency(model)
 
-def test_frequency_receives_gradient() -> None:
-    """Frequency should receive gradients during optimization."""
 
-    model = make_learned_harmonic()
+def test_training_records_frequency_trajectory() -> None:
+    """Learned harmonic frequency should be trackable during training."""
 
-    x = torch.linspace(
-        0.0,
-        4.0 * torch.pi,
-        128,
-    ).reshape(-1, 1)
+    from neuralperiod.data.periodic import generate_periodic_dataset
+    from neuralperiod.training.trainer import train_model
 
-    target = torch.sin(x)
+    torch.manual_seed(42)
 
-    prediction = model(x)
-
-    loss = torch.mean(
-        (prediction - target) ** 2
+    dataset = generate_periodic_dataset(
+        train_points=64,
+        test_points=64,
     )
 
-    loss.backward()
+    model = make_learned_harmonic(
+        initial_frequency=0.8,
+    )
 
-    assert model.frequency.grad is not None
+    result = train_model(
+        model=model,
+        x_train=dataset.x_train,
+        y_train=dataset.y_train,
+        epochs=20,
+        learning_rate=1e-3,
+        parameter_trackers={
+            "frequency": get_frequency,
+        },
+    )
+
+    trajectory = result.parameter_history["frequency"]
+
+    assert len(trajectory) == 20
+    assert all(
+        isinstance(frequency, float)
+        for frequency in trajectory
+    )
+    assert trajectory[-1] != pytest.approx(trajectory[0])
