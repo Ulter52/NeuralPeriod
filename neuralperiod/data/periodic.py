@@ -41,12 +41,15 @@ def generate_periodic_dataset(
     train_points: int = 256,
     test_points: int = 512,
     phase: float = 0.0,
+    noise_std: float = 0.0,
+    noise_seed: int | None = None,
 ) -> PeriodicDataset:
     """
     Generate training and extrapolation samples from a periodic function.
 
-    By default, the model sees the periodic function only from 0 to 4π
-    during training and is evaluated from 4π to 12π.
+    Optional Gaussian noise is applied only to training targets. The
+    extrapolation targets remain clean so evaluation measures recovery of
+    the underlying periodic signal rather than reproduction of noise.
 
     Parameters
     ----------
@@ -63,10 +66,11 @@ def generate_periodic_dataset(
     test_points:
         Number of extrapolation samples.
     phase:
-        Input-domain shift in the same units as x. Both splits evaluate
-        function(x + phase) while keeping the sample coordinates fixed.
-        For sin(ωx), the resulting angular phase shift is ω * phase radians.
-        For example, sin(2x) with phase=π/4 gives sin(2x + π/2).
+        Input-domain shift in the same units as x.
+    noise_std:
+        Standard deviation of Gaussian noise added to training targets.
+    noise_seed:
+        Optional random seed controlling training noise generation.
 
     Returns
     -------
@@ -94,7 +98,11 @@ def generate_periodic_dataset(
             "test_points must be greater than zero"
         )
 
-    # Generate input coordinates.
+    if noise_std < 0:
+        raise ValueError(
+            "noise_std must be non-negative"
+        )
+
     x_train = np.linspace(
         train_start,
         train_end,
@@ -109,11 +117,27 @@ def generate_periodic_dataset(
         dtype=np.float32,
     )
 
-    # Generate target values.
-    y_train = function(x_train + phase).astype(np.float32)
-    y_test = function(x_test + phase).astype(np.float32)
+    y_train = function(
+        x_train + phase
+    ).astype(np.float32)
 
-    # Convert NumPy arrays to PyTorch column tensors.
+    y_test = function(
+        x_test + phase
+    ).astype(np.float32)
+
+    if noise_std > 0:
+        rng = np.random.default_rng(
+            noise_seed
+        )
+
+        noise = rng.normal(
+            loc=0.0,
+            scale=noise_std,
+            size=y_train.shape,
+        ).astype(np.float32)
+
+        y_train = y_train + noise
+
     return PeriodicDataset(
         x_train=torch.from_numpy(x_train).unsqueeze(1),
         y_train=torch.from_numpy(y_train).unsqueeze(1),
