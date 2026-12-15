@@ -229,6 +229,53 @@ Under the current optimization settings, the observed recovery basin is therefor
 
 This boundary is an empirical result of the current experiment, not a general theoretical guarantee.
 
+### Robustness to Noisy Observations
+
+Frequency recovery was also evaluated after adding Gaussian noise to the
+training targets while keeping the extrapolation targets clean.
+
+Five independent noise realizations were evaluated for each initialization.
+
+| Training noise σ | Recovery for ω₀ = 0.70–1.30 |
+| ---: | ---: |
+| 0.00 | 100% |
+| 0.05 | 100% |
+| 0.10 | 100% |
+| 0.20 | 100% |
+| 0.40 | 80% |
+
+Under the current experimental setup, the empirical recovery basin is
+remarkably stable under moderate observational noise. Initializations from
+`0.70` through `1.30` recover the true frequency in every tested run up to
+`σ = 0.20`.
+
+At `σ = 0.40`, recovery becomes stochastic: four of five noise realizations
+recover successfully for each tested initialization inside this region.
+
+Initializations outside the basin remain unsuccessful. Low-frequency starts
+near `0.50–0.60` converge toward frequencies around `0.13`, while starts near
+`1.40–1.50` converge toward frequencies around `1.69`.
+
+These results suggest that observational noise initially increases estimation
+error without immediately destroying the attraction basin around the true
+frequency. At sufficiently high noise, recovery reliability begins to degrade.
+
+![Frequency recovery trajectories](results/frequency_recovery/frequency_trajectories.png)
+
+![Frequency recovery basin](results/frequency_recovery/frequency_recovery_basin.png)
+
+![Noisy frequency recovery heatmap](results/frequency_recovery/noisy_recovery_heatmap.png)
+
+![Frequency recovery under noise](results/frequency_recovery/frequency_noise_robustness.png)
+
+The full noisy-recovery measurements are available in
+`results/frequency_recovery/noisy_frequency_recovery.csv`.
+
+These boundaries and robustness measurements are empirical results for the
+current sine dataset, optimizer, training interval, model parameterization,
+and recovery tolerance. They should not be interpreted as theoretical
+guarantees.
+
 ### Current Interpretation
 
 These experiments suggest an important distinction:
@@ -294,12 +341,14 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a pull request.
 - [x] Analyze learned frequency recovery
 - [x] Run frequency initialization sweeps
 - [x] Map the empirical frequency recovery basin
+- [x] Add noisy periodic training data
+- [x] Measure frequency recovery under observational noise
+- [x] Visualize frequency recovery trajectories and robustness
 
 ### Open for Contributions
 
 - [ ] Add a Fourier feature baseline
 - [ ] Add multi-frequency periodic datasets
-- [ ] Add noisy periodic datasets
 - [ ] Add frequency-estimation baselines
 - [ ] Explore alternative frequency parameterizations
 - [ ] Investigate optimization strategies for frequency recovery

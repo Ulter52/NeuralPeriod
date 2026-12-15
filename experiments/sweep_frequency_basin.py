@@ -9,9 +9,13 @@ from neuralperiod.data.periodic import (
 )
 from neuralperiod.evaluation.metrics import evaluate_predictions
 from neuralperiod.models.learned_harmonic import (
+    get_frequency,
     make_learned_harmonic,
 )
 from neuralperiod.training.trainer import train_model
+from neuralperiod.visualization.plots import (
+    plot_frequency_recovery_basin,
+)
 
 
 INITIAL_FREQUENCIES = tuple(
@@ -19,9 +23,14 @@ INITIAL_FREQUENCIES = tuple(
     for index in range(21)
 )
 
+OUTPUT_PATH = (
+    "results/frequency_recovery/"
+    "frequency_recovery_basin.png"
+)
+
 
 def main() -> None:
-    """Measure frequency recovery across a dense initialization sweep."""
+    """Measure and visualize frequency recovery across initialization."""
 
     config = BenchmarkConfig(
         learning_rate=1e-3,
@@ -35,6 +44,8 @@ def main() -> None:
         train_points=config.train_points,
         test_points=config.test_points,
     )
+
+    learned_frequencies: list[float] = []
 
     print("\nNeuralPeriod Frequency Recovery Basin")
     print("=" * 94)
@@ -82,8 +93,10 @@ def main() -> None:
             dataset.y_test,
         )
 
-        learned_frequency = float(
-            model.frequency.detach().cpu().item()
+        learned_frequency = get_frequency(model)
+
+        learned_frequencies.append(
+            learned_frequency
         )
 
         recovered = (
@@ -101,6 +114,18 @@ def main() -> None:
             f"{extrapolation_metrics.r2:9.6f} | "
             f"{status}"
         )
+
+    plot_frequency_recovery_basin(
+        initial_frequencies=list(INITIAL_FREQUENCIES),
+        learned_frequencies=learned_frequencies,
+        output_path=OUTPUT_PATH,
+        true_frequency=1.0,
+    )
+
+    print(
+        f"\nSaved frequency recovery basin to "
+        f"{OUTPUT_PATH}"
+    )
 
 
 if __name__ == "__main__":
