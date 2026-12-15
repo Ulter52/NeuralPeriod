@@ -189,3 +189,54 @@ def plot_frequency_trajectories(
     plt.tight_layout()
     plt.savefig(path, dpi=200)
     plt.close()
+
+
+def plot_frequency_recovery_basin(
+    initial_frequencies: list[float],
+    learned_frequencies: list[float],
+    output_path: str,
+    true_frequency: float = 1.0,
+) -> None:
+    """Plot final learned frequency against frequency initialization."""
+
+    if len(initial_frequencies) != len(learned_frequencies):
+        raise ValueError(
+            "Initial and learned frequency lists must have equal length."
+        )
+
+    if not initial_frequencies:
+        raise ValueError(
+            "At least one frequency result is required."
+        )
+
+    plt.figure(figsize=(10, 6))
+
+    plt.plot(
+        initial_frequencies,
+        learned_frequencies,
+        marker="o",
+        label="Learned frequency",
+    )
+
+    plt.axhline(
+        true_frequency,
+        linestyle="--",
+        label=f"true ω={true_frequency:.2f}",
+    )
+
+    plt.xlabel("Initial frequency ω")
+    plt.ylabel("Final learned frequency ω")
+
+    plt.title(
+        "NeuralPeriod — Frequency Recovery Basin"
+    )
+
+    plt.grid(alpha=0.2)
+    plt.legend()
+
+    path = Path(output_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    plt.tight_layout()
+    plt.savefig(path, dpi=200)
+    plt.close()
