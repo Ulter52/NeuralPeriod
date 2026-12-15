@@ -240,3 +240,75 @@ def plot_frequency_recovery_basin(
     plt.tight_layout()
     plt.savefig(path, dpi=200)
     plt.close()
+
+
+def plot_recovery_heatmap(
+    recovery_rates: np.ndarray,
+    initial_frequencies: list[float],
+    noise_levels: list[float],
+    output_path: str,
+) -> None:
+    """Visualize recovery probability across noise and initialization."""
+
+    expected_shape = (
+        len(noise_levels),
+        len(initial_frequencies),
+    )
+
+    if recovery_rates.shape != expected_shape:
+        raise ValueError(
+            "Recovery-rate matrix shape does not match axes."
+        )
+
+    fig, ax = plt.subplots(figsize=(12, 6))
+
+    image = ax.imshow(
+        recovery_rates,
+        aspect="auto",
+        origin="lower",
+        vmin=0.0,
+        vmax=1.0,
+    )
+
+    ax.set_xticks(
+        np.arange(len(initial_frequencies))
+    )
+    ax.set_xticklabels(
+        [
+            f"{frequency:.2f}"
+            for frequency in initial_frequencies
+        ]
+    )
+
+    ax.set_yticks(
+        np.arange(len(noise_levels))
+    )
+    ax.set_yticklabels(
+        [
+            f"{noise:.2f}"
+            for noise in noise_levels
+        ]
+    )
+
+    ax.set_xlabel("Initial frequency ω")
+    ax.set_ylabel("Training noise σ")
+
+    ax.set_title(
+        "NeuralPeriod — Frequency Recovery Robustness"
+    )
+
+    colorbar = fig.colorbar(
+        image,
+        ax=ax,
+    )
+
+    colorbar.set_label(
+        "Recovery probability"
+    )
+
+    path = Path(output_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+    plt.close(fig)

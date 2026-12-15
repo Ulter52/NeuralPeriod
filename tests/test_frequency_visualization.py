@@ -88,3 +88,34 @@ def test_plot_frequency_recovery_basin_rejects_mismatched_data(
             learned_frequencies=[1.0],
             output_path=str(tmp_path / "basin.png"),
         )
+
+
+def test_plot_recovery_heatmap_creates_file(
+    tmp_path: Path,
+) -> None:
+    """Recovery heatmap should create an output image."""
+
+    import numpy as np
+
+    from neuralperiod.visualization.plots import (
+        plot_recovery_heatmap,
+    )
+
+    output_path = tmp_path / "heatmap.png"
+
+    rates = np.array(
+        [
+            [0.0, 1.0, 1.0],
+            [0.0, 0.8, 1.0],
+        ]
+    )
+
+    plot_recovery_heatmap(
+        recovery_rates=rates,
+        initial_frequencies=[0.5, 1.0, 1.5],
+        noise_levels=[0.0, 0.2],
+        output_path=str(output_path),
+    )
+
+    assert output_path.exists()
+    assert output_path.stat().st_size > 0
