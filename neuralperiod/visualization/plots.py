@@ -81,3 +81,111 @@ def plot_extrapolation(
     )
 
     plt.close()
+
+def plot_frequency_trajectories(
+    trajectories: dict[float, list[float]],
+    output_path: str,
+    true_frequency: float = 1.0,
+) -> None:
+    """Plot learned-frequency trajectories from multiple initializations."""
+
+    if not trajectories:
+        raise ValueError(
+            "At least one frequency trajectory is required."
+        )
+
+    plt.figure(figsize=(10, 6))
+
+    for initial_frequency, trajectory in sorted(
+        trajectories.items()
+    ):
+        if not trajectory:
+            continue
+
+        epochs = np.arange(1, len(trajectory) + 1)
+
+        plt.plot(
+            epochs,
+            trajectory,
+            label=f"initial ω={initial_frequency:.2f}",
+        )
+
+    plt.axhline(
+        true_frequency,
+        linestyle="--",
+        label=f"true ω={true_frequency:.2f}",
+    )
+
+    plt.xlabel("Epoch")
+    plt.ylabel("Learned frequency ω")
+    plt.title(
+        "NeuralPeriod — Frequency Recovery Trajectories"
+    )
+
+    plt.legend()
+    plt.grid(alpha=0.2)
+
+    path = Path(output_path)
+
+    path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    plt.tight_layout()
+
+    plt.savefig(
+        path,
+        dpi=200,
+    )
+
+    plt.close()
+
+
+def plot_frequency_trajectories(
+    trajectories: dict[float, list[float]],
+    output_path: str,
+    true_frequency: float = 1.0,
+) -> None:
+    """Plot learned-frequency trajectories from multiple initializations."""
+
+    if not trajectories:
+        raise ValueError(
+            "At least one frequency trajectory is required."
+        )
+
+    plt.figure(figsize=(10, 6))
+
+    for initial_frequency, trajectory in sorted(
+        trajectories.items()
+    ):
+        if not trajectory:
+            continue
+
+        epochs = np.arange(1, len(trajectory) + 1)
+
+        plt.plot(
+            epochs,
+            trajectory,
+            label=f"initial ω={initial_frequency:.2f}",
+        )
+
+    plt.axhline(
+        true_frequency,
+        linestyle="--",
+        label=f"true ω={true_frequency:.2f}",
+    )
+
+    plt.xlabel("Epoch")
+    plt.ylabel("Learned frequency ω")
+    plt.title("NeuralPeriod — Frequency Recovery Trajectories")
+
+    plt.legend()
+    plt.grid(alpha=0.2)
+
+    path = Path(output_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    plt.tight_layout()
+    plt.savefig(path, dpi=200)
+    plt.close()
