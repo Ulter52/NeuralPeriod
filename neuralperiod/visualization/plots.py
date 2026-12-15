@@ -312,3 +312,45 @@ def plot_recovery_heatmap(
     fig.tight_layout()
     fig.savefig(path, dpi=200)
     plt.close(fig)
+
+
+def plot_noise_robustness(
+    noise_levels: list[float],
+    mean_errors: list[float],
+    output_path: str,
+) -> None:
+    """Plot mean frequency error as observational noise increases."""
+
+    if len(noise_levels) != len(mean_errors):
+        raise ValueError(
+            "Noise levels and mean errors must have equal length."
+        )
+
+    if not noise_levels:
+        raise ValueError(
+            "At least one noise level is required."
+        )
+
+    plt.figure(figsize=(9, 5))
+
+    plt.plot(
+        noise_levels,
+        mean_errors,
+        marker="o",
+    )
+
+    plt.xlabel("Training noise σ")
+    plt.ylabel("Mean frequency error")
+
+    plt.title(
+        "NeuralPeriod — Frequency Recovery Under Noise"
+    )
+
+    plt.grid(alpha=0.2)
+
+    path = Path(output_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    plt.tight_layout()
+    plt.savefig(path, dpi=200)
+    plt.close()
