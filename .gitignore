@@ -170,7 +170,9 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# (the NeuralPeriod website lives in site/; it has its own .gitignore)
+!/site/
+!/site/src/lib/
 
 # mypy
 .mypy_cache/
