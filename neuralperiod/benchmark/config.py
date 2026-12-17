@@ -21,6 +21,8 @@ class BenchmarkConfig:
 
     seed: int = 42
 
+    noise_std: float = 0.0
+
     def __post_init__(self) -> None:
         """Validate benchmark configuration."""
 
@@ -42,6 +44,11 @@ class BenchmarkConfig:
         if self.test_points <= 0:
             raise ValueError(
                 "test_points must be greater than zero"
+            )
+
+        if not np.isfinite(self.noise_std) or self.noise_std < 0:
+            raise ValueError(
+                "noise_std must be a finite value greater than or equal to zero"
             )
 
         if self.epochs <= 0:

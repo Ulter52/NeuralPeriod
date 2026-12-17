@@ -98,6 +98,11 @@ def generate_periodic_dataset(
             "test_points must be greater than zero"
         )
 
+    if not np.isfinite(noise_std):
+        raise ValueError(
+            "noise_std must be finite"
+        )
+
     if noise_std < 0:
         raise ValueError(
             "noise_std must be non-negative"

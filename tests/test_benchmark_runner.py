@@ -80,3 +80,83 @@ def test_benchmark_runner_is_reproducible() -> None:
         result_one.extrapolation_metrics.mse
         == result_two.extrapolation_metrics.mse
     )
+
+def test_benchmark_runner_with_noise_is_reproducible() -> None:
+    """Noisy benchmark runs with the same seed should match exactly."""
+
+    config = BenchmarkConfig(
+        train_points=32,
+        test_points=32,
+        epochs=10,
+        learning_rate=1e-3,
+        noise_std=0.1,
+        seed=42,
+    )
+
+    runner = BenchmarkRunner(config=config)
+
+    result_one = runner.run(
+        model_factory=make_small_mlp,
+        model_name="MLP",
+        function=sine_function,
+        dataset_name="sine",
+    )
+
+    result_two = runner.run(
+        model_factory=make_small_mlp,
+        model_name="MLP",
+        function=sine_function,
+        dataset_name="sine",
+    )
+
+    assert result_one.config.noise_std == 0.1
+
+    assert (
+        result_one.training_metrics.mse
+        == result_two.training_metrics.mse
+    )
+
+    assert (
+        result_one.extrapolation_metrics.mse
+        == result_two.extrapolation_metrics.mse
+    )
+
+
+def test_benchmark_runner_applies_noise() -> None:
+    """A noisy benchmark should train on different targets than a clean one."""
+
+    clean_config = BenchmarkConfig(
+        train_points=32,
+        test_points=32,
+        epochs=10,
+        learning_rate=1e-3,
+        seed=42,
+    )
+
+    noisy_config = BenchmarkConfig(
+        train_points=32,
+        test_points=32,
+        epochs=10,
+        learning_rate=1e-3,
+        noise_std=0.5,
+        seed=42,
+    )
+
+    clean = BenchmarkRunner(config=clean_config).run(
+        model_factory=make_small_mlp,
+        model_name="MLP",
+        function=sine_function,
+        dataset_name="sine",
+    )
+
+    noisy = BenchmarkRunner(config=noisy_config).run(
+        model_factory=make_small_mlp,
+        model_name="MLP",
+        function=sine_function,
+        dataset_name="sine",
+    )
+
+    assert (
+        clean.training_metrics.mse
+        != noisy.training_metrics.mse
+    )

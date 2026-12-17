@@ -111,3 +111,88 @@ def test_input_shift_scales_angular_phase_with_frequency() -> None:
     # sin(2x + pi/2) = cos(2x), an independent reference for both splits.
     torch.testing.assert_close(dataset.y_train, torch.cos(2 * dataset.x_train))
     torch.testing.assert_close(dataset.y_test, torch.cos(2 * dataset.x_test))
+
+
+def test_zero_noise_matches_clean_dataset() -> None:
+    """Zero noise should leave the dataset unchanged, whatever the seed."""
+
+    clean = generate_periodic_dataset()
+    zero_noise = generate_periodic_dataset(
+        noise_std=0.0,
+        noise_seed=123,
+    )
+
+    assert torch.equal(clean.x_train, zero_noise.x_train)
+    assert torch.equal(clean.y_train, zero_noise.y_train)
+    assert torch.equal(clean.x_test, zero_noise.x_test)
+    assert torch.equal(clean.y_test, zero_noise.y_test)
+
+
+def test_noise_is_added_to_training_targets() -> None:
+    """Non-zero noise should perturb training targets by about noise_std."""
+
+    noise_std = 0.1
+
+    clean = generate_periodic_dataset(
+        train_points=2000,
+    )
+    noisy = generate_periodic_dataset(
+        train_points=2000,
+        noise_std=noise_std,
+        noise_seed=0,
+    )
+
+    residual = noisy.y_train - clean.y_train
+
+    assert not torch.equal(noisy.y_train, clean.y_train)
+    assert residual.std().item() == pytest.approx(noise_std, rel=0.1)
+    assert abs(residual.mean().item()) < 0.02
+
+    # Inputs and extrapolation targets stay clean.
+    assert torch.equal(noisy.x_train, clean.x_train)
+    assert torch.equal(noisy.x_test, clean.x_test)
+    assert torch.equal(noisy.y_test, clean.y_test)
+
+
+def test_noise_is_reproducible_with_fixed_seed() -> None:
+    """The same seed should produce the same noisy dataset."""
+
+    first = generate_periodic_dataset(noise_std=0.2, noise_seed=7)
+    second = generate_periodic_dataset(noise_std=0.2, noise_seed=7)
+    other = generate_periodic_dataset(noise_std=0.2, noise_seed=8)
+
+    assert torch.equal(first.y_train, second.y_train)
+    assert not torch.equal(first.y_train, other.y_train)
+
+
+def test_noisy_dataset_shapes_and_dtype() -> None:
+    """Noisy datasets should keep the usual column shapes and float32."""
+
+    dataset = generate_periodic_dataset(
+        train_points=100,
+        test_points=200,
+        noise_std=0.5,
+        noise_seed=1,
+    )
+
+    assert dataset.x_train.shape == (100, 1)
+    assert dataset.y_train.shape == (100, 1)
+    assert dataset.x_test.shape == (200, 1)
+    assert dataset.y_test.shape == (200, 1)
+
+    assert dataset.y_train.dtype == torch.float32
+    assert dataset.y_test.dtype == torch.float32
+
+
+@pytest.mark.parametrize(
+    "noise_std",
+    [-0.1, float("nan"), float("inf"), float("-inf")],
+    ids=["negative", "nan", "positive_inf", "negative_inf"],
+)
+def test_invalid_noise_std_raises_error(noise_std: float) -> None:
+    """Negative or non-finite noise levels should be rejected."""
+
+    with pytest.raises(ValueError, match="noise_std"):
+        generate_periodic_dataset(
+            noise_std=noise_std,
+        )

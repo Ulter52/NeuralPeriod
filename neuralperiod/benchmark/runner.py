@@ -61,6 +61,8 @@ class BenchmarkRunner:
             test_end=self.config.test_end,
             train_points=self.config.train_points,
             test_points=self.config.test_points,
+            noise_std=self.config.noise_std,
+            noise_seed=self.config.seed,
         )
 
         train_model(
