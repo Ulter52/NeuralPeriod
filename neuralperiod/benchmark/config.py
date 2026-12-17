@@ -16,12 +16,12 @@ class BenchmarkConfig:
     train_points: int = 256
     test_points: int = 512
 
-    noise_std: float = 0.0
-
     epochs: int = 3000
     learning_rate: float = 1e-3
 
     seed: int = 42
+
+    noise_std: float = 0.0
 
     def __post_init__(self) -> None:
         """Validate benchmark configuration."""

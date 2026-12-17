@@ -184,11 +184,15 @@ def test_noisy_dataset_shapes_and_dtype() -> None:
     assert dataset.y_test.dtype == torch.float32
 
 
-@pytest.mark.parametrize("noise_std", [-0.1, float("nan"), float("inf")])
+@pytest.mark.parametrize(
+    "noise_std",
+    [-0.1, float("nan"), float("inf"), float("-inf")],
+    ids=["negative", "nan", "positive_inf", "negative_inf"],
+)
 def test_invalid_noise_std_raises_error(noise_std: float) -> None:
     """Negative or non-finite noise levels should be rejected."""
 
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="noise_std"):
         generate_periodic_dataset(
             noise_std=noise_std,
         )
