@@ -1,0 +1,501 @@
+{
+ "benchmark": [
+  {
+   "model": "constant",
+   "dataset": "cosine",
+   "seeds": 5,
+   "trainMse": 0.5019378662109375,
+   "nmseMean": 1.0000076145803984,
+   "nmseStd": 0,
+   "r2Mean": -0.00000762939453125
+  },
+  {
+   "model": "constant",
+   "dataset": "multi_frequency",
+   "seeds": 5,
+   "trainMse": 0.62255859375,
+   "nmseMean": 1,
+   "nmseStd": 0,
+   "r2Mean": 0
+  },
+  {
+   "model": "constant",
+   "dataset": "sine",
+   "seeds": 5,
+   "trainMse": 0.498046875,
+   "nmseMean": 1,
+   "nmseStd": 0,
+   "r2Mean": 0
+  },
+  {
+   "model": "learned_harmonic",
+   "dataset": "sine",
+   "seeds": 5,
+   "trainMse": 1.388565618043458e-8,
+   "nmseMean": 5.597848975538857e-7,
+   "nmseStd": 0,
+   "r2Mean": 0.999999440215106
+  },
+  {
+   "model": "mlp",
+   "dataset": "cosine",
+   "seeds": 5,
+   "trainMse": 0.005011584697058424,
+   "nmseMean": 21.948369908701178,
+   "nmseStd": 8.155070268511265,
+   "r2Mean": -20.9483699798584
+  },
+  {
+   "model": "mlp",
+   "dataset": "multi_frequency",
+   "seeds": 5,
+   "trainMse": 0.00023903060937300325,
+   "nmseMean": 11.820201716552422,
+   "nmseStd": 2.305356449609162,
+   "r2Mean": -10.820201587677001
+  },
+  {
+   "model": "mlp",
+   "dataset": "sine",
+   "seeds": 5,
+   "trainMse": 0.000050819630996556955,
+   "nmseMean": 8.213317369434932,
+   "nmseStd": 1.7451251068949492,
+   "r2Mean": -7.213317489624023
+  },
+  {
+   "model": "oracle_harmonic",
+   "dataset": "sine",
+   "seeds": 5,
+   "trainMse": 5.571549124838704e-11,
+   "nmseMean": 1.1019819108107412e-10,
+   "nmseStd": 1.2924697071141057e-26,
+   "r2Mean": 0.9999999998898017
+  },
+  {
+   "model": "siren",
+   "dataset": "cosine",
+   "seeds": 5,
+   "trainMse": 4.0098627814445096e-15,
+   "nmseMean": 1.2087589090590662,
+   "nmseStd": 0.21230580622686562,
+   "r2Mean": -0.2087589144706726
+  },
+  {
+   "model": "siren",
+   "dataset": "multi_frequency",
+   "seeds": 5,
+   "trainMse": 1.227834034701295e-12,
+   "nmseMean": 1.127969163555028,
+   "nmseStd": 0.141331150861364,
+   "r2Mean": -0.1279691457748413
+  },
+  {
+   "model": "siren",
+   "dataset": "sine",
+   "seeds": 5,
+   "trainMse": 5.066205828536583e-15,
+   "nmseMean": 1.1290994364221503,
+   "nmseStd": 0.18890219361720412,
+   "r2Mean": -0.129099440574646
+  },
+  {
+   "model": "snake",
+   "dataset": "cosine",
+   "seeds": 5,
+   "trainMse": 0.004520217299835849,
+   "nmseMean": 1.276737111846764,
+   "nmseStd": 0.6562351762314373,
+   "r2Mean": -0.2767371296882629
+  },
+  {
+   "model": "snake",
+   "dataset": "multi_frequency",
+   "seeds": 5,
+   "trainMse": 0.000022266753830990638,
+   "nmseMean": 1.3794852865365559,
+   "nmseStd": 0.2671380441336421,
+   "r2Mean": -0.379485285282135
+  },
+  {
+   "model": "snake",
+   "dataset": "sine",
+   "seeds": 5,
+   "trainMse": 0.000029768305284960662,
+   "nmseMean": 1.337786614404966,
+   "nmseStd": 0.28544560093146937,
+   "r2Mean": -0.337786602973938
+  }
+ ],
+ "recovery": [
+  {
+   "noise": 0,
+   "initial": 0.5,
+   "rate": 0,
+   "learned": 0.13631822168827057
+  },
+  {
+   "noise": 0,
+   "initial": 0.6,
+   "rate": 0,
+   "learned": 0.12848761677742004
+  },
+  {
+   "noise": 0,
+   "initial": 0.7,
+   "rate": 1,
+   "learned": 0.9997408986091614
+  },
+  {
+   "noise": 0,
+   "initial": 0.8,
+   "rate": 1,
+   "learned": 0.9999596476554871
+  },
+  {
+   "noise": 0,
+   "initial": 0.9,
+   "rate": 1,
+   "learned": 0.9999995827674866
+  },
+  {
+   "noise": 0,
+   "initial": 1,
+   "rate": 1,
+   "learned": 1
+  },
+  {
+   "noise": 0,
+   "initial": 1.1,
+   "rate": 1,
+   "learned": 1.0000008344650269
+  },
+  {
+   "noise": 0,
+   "initial": 1.2,
+   "rate": 1,
+   "learned": 1.0000360012054443
+  },
+  {
+   "noise": 0,
+   "initial": 1.3,
+   "rate": 1,
+   "learned": 1.0000767707824707
+  },
+  {
+   "noise": 0,
+   "initial": 1.4,
+   "rate": 0,
+   "learned": 1.6877280473709106
+  },
+  {
+   "noise": 0,
+   "initial": 1.5,
+   "rate": 0,
+   "learned": 1.6926636695861816
+  },
+  {
+   "noise": 0.05,
+   "initial": 0.5,
+   "rate": 0,
+   "learned": 0.13640552163124084
+  },
+  {
+   "noise": 0.05,
+   "initial": 0.6,
+   "rate": 0,
+   "learned": 0.12928155958652496
+  },
+  {
+   "noise": 0.05,
+   "initial": 0.7,
+   "rate": 1,
+   "learned": 0.999772584438324
+  },
+  {
+   "noise": 0.05,
+   "initial": 0.8,
+   "rate": 1,
+   "learned": 0.9999906539916992
+  },
+  {
+   "noise": 0.05,
+   "initial": 0.9,
+   "rate": 1,
+   "learned": 1.000030517578125
+  },
+  {
+   "noise": 0.05,
+   "initial": 1,
+   "rate": 1,
+   "learned": 1.0000372171401977
+  },
+  {
+   "noise": 0.05,
+   "initial": 1.1,
+   "rate": 1,
+   "learned": 1.0000316500663757
+  },
+  {
+   "noise": 0.05,
+   "initial": 1.2,
+   "rate": 1,
+   "learned": 1.0000667452812195
+  },
+  {
+   "noise": 0.05,
+   "initial": 1.3,
+   "rate": 1,
+   "learned": 1.000106680393219
+  },
+  {
+   "noise": 0.05,
+   "initial": 1.4,
+   "rate": 0,
+   "learned": 1.6878273010253906
+  },
+  {
+   "noise": 0.05,
+   "initial": 1.5,
+   "rate": 0,
+   "learned": 1.69205162525177
+  },
+  {
+   "noise": 0.1,
+   "initial": 0.5,
+   "rate": 0,
+   "learned": 0.1360085666179657
+  },
+  {
+   "noise": 0.1,
+   "initial": 0.6,
+   "rate": 0,
+   "learned": 0.13010051250457763
+  },
+  {
+   "noise": 0.1,
+   "initial": 0.7,
+   "rate": 1,
+   "learned": 0.9998013019561768
+  },
+  {
+   "noise": 0.1,
+   "initial": 0.8,
+   "rate": 1,
+   "learned": 1.000018346309662
+  },
+  {
+   "noise": 0.1,
+   "initial": 0.9,
+   "rate": 1,
+   "learned": 1.0000582337379456
+  },
+  {
+   "noise": 0.1,
+   "initial": 1,
+   "rate": 1,
+   "learned": 1.0000581741333008
+  },
+  {
+   "noise": 0.1,
+   "initial": 1.1,
+   "rate": 1,
+   "learned": 1.0000593543052674
+  },
+  {
+   "noise": 0.1,
+   "initial": 1.2,
+   "rate": 1,
+   "learned": 1.000094437599182
+  },
+  {
+   "noise": 0.1,
+   "initial": 1.3,
+   "rate": 1,
+   "learned": 1.0001336693763734
+  },
+  {
+   "noise": 0.1,
+   "initial": 1.4,
+   "rate": 0,
+   "learned": 1.6878214359283448
+  },
+  {
+   "noise": 0.1,
+   "initial": 1.5,
+   "rate": 0,
+   "learned": 1.6916048049926757
+  },
+  {
+   "noise": 0.2,
+   "initial": 0.5,
+   "rate": 0,
+   "learned": 0.13555891513824464
+  },
+  {
+   "noise": 0.2,
+   "initial": 0.6,
+   "rate": 0,
+   "learned": 0.13168588280677795
+  },
+  {
+   "noise": 0.2,
+   "initial": 0.7,
+   "rate": 1,
+   "learned": 0.9998490452766419
+  },
+  {
+   "noise": 0.2,
+   "initial": 0.8,
+   "rate": 1,
+   "learned": 1.0000640630722046
+  },
+  {
+   "noise": 0.2,
+   "initial": 0.9,
+   "rate": 1,
+   "learned": 1.000104022026062
+  },
+  {
+   "noise": 0.2,
+   "initial": 1,
+   "rate": 1,
+   "learned": 1.000108540058136
+  },
+  {
+   "noise": 0.2,
+   "initial": 1.1,
+   "rate": 1,
+   "learned": 1.000105118751526
+  },
+  {
+   "noise": 0.2,
+   "initial": 1.2,
+   "rate": 1,
+   "learned": 1.0001402139663695
+  },
+  {
+   "noise": 0.2,
+   "initial": 1.3,
+   "rate": 1,
+   "learned": 1.0001783609390258
+  },
+  {
+   "noise": 0.2,
+   "initial": 1.4,
+   "rate": 0,
+   "learned": 1.6875059604644775
+  },
+  {
+   "noise": 0.2,
+   "initial": 1.5,
+   "rate": 0,
+   "learned": 1.6906391620635985
+  },
+  {
+   "noise": 0.4,
+   "initial": 0.5,
+   "rate": 0,
+   "learned": 0.13529410362243652
+  },
+  {
+   "noise": 0.4,
+   "initial": 0.6,
+   "rate": 0,
+   "learned": 0.1345968246459961
+  },
+  {
+   "noise": 0.4,
+   "initial": 0.7,
+   "rate": 0.8,
+   "learned": 0.9999080538749695
+  },
+  {
+   "noise": 0.4,
+   "initial": 0.8,
+   "rate": 0.8,
+   "learned": 1.0001188516616821
+  },
+  {
+   "noise": 0.4,
+   "initial": 0.9,
+   "rate": 0.8,
+   "learned": 1.0001589059829712
+  },
+  {
+   "noise": 0.4,
+   "initial": 1,
+   "rate": 0.8,
+   "learned": 1.0001593947410583
+  },
+  {
+   "noise": 0.4,
+   "initial": 1.1,
+   "rate": 0.8,
+   "learned": 1.000159704685211
+  },
+  {
+   "noise": 0.4,
+   "initial": 1.2,
+   "rate": 0.8,
+   "learned": 1.0001957654953002
+  },
+  {
+   "noise": 0.4,
+   "initial": 1.3,
+   "rate": 0.8,
+   "learned": 1.0002317428588867
+  },
+  {
+   "noise": 0.4,
+   "initial": 1.4,
+   "rate": 0,
+   "learned": 1.6857966423034667
+  },
+  {
+   "noise": 0.4,
+   "initial": 1.5,
+   "rate": 0,
+   "learned": 1.6882359504699707
+  }
+ ],
+ "roadmap": {
+  "done": [
+   "Build a periodic dataset generator",
+   "Implement a basic MLP baseline",
+   "Visualize interpolation vs extrapolation",
+   "Add standardized evaluation metrics",
+   "Implement periodic activation baseline",
+   "Add SIREN experiments",
+   "Create reproducible benchmark experiments",
+   "Add multi-seed benchmark evaluation",
+   "Add learnable harmonic frequency baseline",
+   "Analyze learned frequency recovery",
+   "Run frequency initialization sweeps",
+   "Map the empirical frequency recovery basin",
+   "Add noisy periodic training data",
+   "Measure frequency recovery under observational noise",
+   "Visualize frequency recovery trajectories and robustness",
+   "Add global frequency search and an FFT frequency-estimation baseline",
+   "Extend frequency search to multiple frequencies"
+  ],
+  "open": [
+   "Add a Fourier feature baseline",
+   "Add multi-frequency periodic datasets",
+   "Explore alternative frequency parameterizations",
+   "Investigate optimization strategies for frequency recovery",
+   "Add additional periodic activation functions",
+   "Improve benchmark visualizations",
+   "Add additional extrapolation metrics",
+   "Add more benchmark datasets",
+   "Improve experiment configuration and reproducibility",
+   "Compare community-submitted approaches"
+  ]
+ },
+ "stats": {
+  "modelFiles": 9,
+  "experimentScripts": 18,
+  "testFiles": 26,
+  "testFunctions": 133
+ }
+}
